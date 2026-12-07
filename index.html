@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Royal Scroll Messenger — الرسائل الملكية المختومة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg-dark:#140d08;--bg-warm:#24160e;--pl:#f4e4c1;--pm:#e6cfa1;--pd:#c9a870;--ink:#2b180a;--wax:#9b111e;--waxd:#630811;--gold:#d4af37;--gs:rgba(212,175,55,.25);--love:#ff6b8b;--tl:#f7ebd2;--muted:#bfa882}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -104,8 +106,14 @@ body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
 .parchment-body>*{transition:opacity .4s ease}
 .parchment-body.rolling{overflow:hidden}
 .parchment-body.rolling>*{opacity:0;transition:opacity .3s ease}
-#readWrap{position:relative}
+#readWrap,#writeWrap{position:relative}
 .closed-seal{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;font-size:24px;z-index:6;cursor:default;display:none}
+textarea.scroll-textarea,.reader-text{font-family:var(--msg-font,'Amiri',serif)}
+.quill-float{transition:left .12s linear,top .12s linear}
+.blk{position:relative}
+.blk textarea.scroll-textarea{min-height:100px;resize:none;overflow:hidden;display:block;margin-bottom:8px}
+.blk-x{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(110,70,30,.4);background:rgba(255,255,255,.5);color:#5c3a1d;font-size:12px;line-height:1;cursor:pointer;padding:0}
+body.dark-theme .blk-x{background:rgba(255,255,255,.1);color:#f3e9c9;border-color:rgba(212,175,55,.4)}
 </style>
 </head>
 <body>
@@ -136,9 +144,10 @@ body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
 
 <!-- كتابة -->
 <section class="view on" id="v-write">
-  <div>
+  <div id="writeWrap">
+    <div class="wax-seal-btn closed-seal" id="writeSeal">👑</div>
     <div class="scroll-rod"></div>
-    <div class="parchment-body">
+    <div class="parchment-body" id="writeParch">
       <div id="composeStage">
         <div class="theme-selector">
           <span style="font-size:13px">الطابع:</span>
@@ -148,16 +157,13 @@ body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
             <button class="chip" data-theme="dark">🌙 مظلم</button>
           </div>
         </div>
+        <div class="theme-selector"><span style="font-size:13px">الخط:</span><div class="theme-chips" id="fontChips" style="flex-wrap:wrap"></div></div>
+        <input class="royal-input" id="from" maxlength="40" placeholder="من؟ (اسمك، واتركه فارغاً لتظهر: شخص مجهول)">
         <input class="royal-input" id="to" maxlength="60" placeholder="إلى من؟ (اسم المستلم)">
         <div class="textarea-wrap">
-          <textarea class="scroll-textarea" id="msg" maxlength="2000" placeholder="اكتب رسالتك هنا..."></textarea>
+          <div id="blocks"></div>
           <span class="quill-float" id="quill">🪶</span>
         </div>
-      </div>
-      <div class="sealed-stage" id="sealedDone" style="display:none">
-        <p class="seal-title">تم ختم الرسالة</p>
-        <div class="wax-seal-btn" id="doneSeal">👑</div>
-        <p class="seal-sub">حُفظت نسخة في دليل الوعود، وهذا رابط الرسالة:</p>
       </div>
       <div class="in-scroll-ad"><span class="ad-tag">إعلان</span><br>مساحة إعلانية</div>
     </div>
@@ -186,14 +192,14 @@ body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
         <div class="wax-seal-btn" id="waxSeal">👑</div>
         <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
         <div class="unlock-actions">
-          <div class="unlock-card" id="handCard">✋<br>اضغط على الختم باستمرار</div>
+          <div class="unlock-card" id="handCard">✋<br>اضغط على الختم 10 ثوانٍ</div>
           <button class="unlock-card scissors" id="scissors">✂️<br>استخدم المقص</button>
         </div>
       </div>
       <div id="openStage" style="display:none">
         <div class="reader-meta" id="rMeta"></div>
         <div class="reader-text" id="rText"></div>
-        <button class="unlock-card" id="closeScroll" style="width:100%;margin-top:12px">📜 لفّ الرسالة وأغلقها</button>
+        <div class="unlock-actions" style="margin-top:12px"><button class="unlock-card" id="replyBtn">↩️ رد على الرسالة</button><button class="unlock-card" id="closeScroll">📜 أغلق الرسالة</button></div>
       </div>
       <div class="in-scroll-ad"><span class="ad-tag">إعلان</span><br>مساحة إعلانية</div>
     </div>
@@ -246,204 +252,7 @@ body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
 const $=id=>document.getElementById(id);
 const KEY='royal_scroll_archive_v1';
 let theme='royal',current=null,lastLink='';
-const SITEKEY='royal_scroll_site_theme';
-function normTheme(t){return t==='love'||t==='dark'?t:'royal'}
-function siteDefault(){try{return normTheme(localStorage.getItem(SITEKEY))}catch(e){return'royal'}}
-
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
-function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast('تعذر الحفظ في المتصفح')}}
-function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
-function hashId(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'm'+(h>>>0).toString(36)}
-function baseUrl(){return location.href.split('#')[0]}
-function fmt(d){try{return new Date(d).toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'})}catch(e){return''}}
-let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2200)}
-function copy(text,ok){
-  const done=()=>toast(ok||'تم النسخ');
-  function fb(){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('انسخ يدوياً')}t.remove()}
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb();
-}
-(function(){const h=$('heartsLayer');for(let i=0;i<14;i++){const e=document.createElement('span');e.className='floating-heart';e.textContent='♥';e.style.left=Math.random()*96+'%';e.style.fontSize=(14+Math.random()*16)+'px';e.style.animationDuration=(9+Math.random()*9)+'s';e.style.animationDelay=(-Math.random()*12)+'s';h.appendChild(e)}})();
-
-function setTheme(t,visualOnly){
-  document.body.classList.toggle('love-theme',t==='love');
-  document.body.classList.toggle('dark-theme',t==='dark');
-  if(!visualOnly){theme=t;document.querySelectorAll('.chip[data-theme]').forEach(c=>c.classList.toggle('active',c.dataset.theme===t))}
-}
-function switchTab(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-  $('v-'+name).classList.add('on');
-  document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
-  setTheme(theme);
-  if(name==='archive'){renderArchive();$('exportCode').value=enc(load())}
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(location.hash)history.replaceState(null,'',baseUrl());switchTab(b.dataset.tab)});
-document.querySelectorAll('.chip[data-theme]').forEach(c=>c.onclick=()=>setTheme(c.dataset.theme));
-const adMsg=()=>toast('الإعلانات قريباً، شكراً لدعمك 👑');
-$('adTop').onclick=adMsg;
-document.querySelectorAll('[data-ad]').forEach(b=>b.onclick=adMsg);
-$('langSelect').onchange=function(){toast('اللغات الأخرى قريباً');this.value='ar'};
-
-/* كتابة */
-let qt;$('msg').addEventListener('input',()=>{const q=$('quill');q.classList.add('quill-writing');clearTimeout(qt);qt=setTimeout(()=>q.classList.remove('quill-writing'),400)});
-$('sealBtn').onclick=()=>{
-  const m=$('msg').value.trim();
-  if(!m){toast('اكتب رسالتك أولاً');return}
-  const p={to:$('to').value.trim(),m,th:theme,d:Date.now()},code=enc(p),id=hashId(code);
-  lastLink=baseUrl()+'#m='+code;
-  const a=load();
-  if(!a.some(x=>x.id===id)){a.unshift({id,kind:'sent',to:p.to,m,th:theme,d:p.d,code});save(a)}
-  updateCount();
-  $('composeStage').style.display='none';
-  $('sealedDone').style.display='';
-  const s=$('doneSeal');s.classList.remove('stamp');void s.offsetWidth;s.classList.add('stamp');
-  $('shareLink').value=lastLink;
-  $('share').classList.add('on');
-  $('sealBtn').style.display='none';
-  $('nativeShare').style.display=navigator.share?'':'none';
-};
-$('copyLink').onclick=()=>copy(lastLink,'تم نسخ الرابط');
-$('nativeShare').onclick=()=>navigator.share({title:'رسالة ملكية مختومة',text:'وصلتك رسالة مختومة، اكسر الختم لقراءتها',url:lastLink}).catch(()=>{});
-$('newMsg').onclick=()=>{
-  $('msg').value='';$('to').value='';
-  $('composeStage').style.display='';$('sealedDone').style.display='none';
-  $('share').classList.remove('on');$('sealBtn').style.display='';
-};
-
-/* قراءة */
-function openFromHash(){
-  const m=location.hash.match(/^#m=(.+)$/);
-  if(!m)return false;
-  let p;
-  try{p=dec(m[1]);if(typeof p.m!=='string')throw 0}catch(e){toast('الرابط غير صالح أو ناقص');history.replaceState(null,'',baseUrl());return false}
-  current={id:hashId(m[1]),code:m[1],to:p.to||'',m:p.m,th:normTheme(p.th),d:p.d};
-  $('rTo').textContent=current.to?'إلى: '+current.to:'رسالة إليك';
-  $('sealedStage').style.display='';$('openStage').style.display='none';if(scrollAnims){scrollAnims.ph1.forEach(a=>a.cancel());if(scrollAnims.ph2)scrollAnims.ph2.forEach(a=>a.cancel());scrollAnims=null}
-  $('readWrap').style.height='';$('closedBar').style.display='none';$('closedSeal').style.display='none';$('readParch').classList.remove('rolling');
-  $('fill').style.width='0';$('waxSeal').className='wax-seal-btn';
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
-  $('v-read').classList.add('on');
-  document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.remove('active'));
-  setTheme(current.th,true);
-  return true;
-}
-function reveal(){
-  if(!current)return;
-  $('sealedStage').style.display='none';$('openStage').style.display='';
-  $('rMeta').textContent=(current.to?'إلى: '+current.to+' — ':'')+fmt(current.d);
-  $('rText').textContent=current.m;
-  const a=load();
-  if(!a.some(x=>x.id===current.id)){a.unshift({id:current.id,kind:'received',to:current.to,m:current.m,th:current.th,d:current.d,code:current.code});save(a);updateCount()}
-  toast('انكسر الختم، وحُفظت الرسالة 📜');
-}
-let timer=null,t0=0;const seal=$('waxSeal');
-function holdStart(e){e.preventDefault();if(timer)return;t0=Date.now();seal.classList.add('breaking');
-  timer=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/1500);$('fill').style.width=p*100+'%';if(p>=1)holdEnd(true)},40)}
-function holdEnd(done){clearInterval(timer);timer=null;seal.classList.remove('breaking');
-  if(done===true){seal.classList.add('cut');setTimeout(reveal,450)}else $('fill').style.width='0'}
-seal.addEventListener('pointerdown',holdStart);
-['pointerup','pointerleave','pointercancel'].forEach(ev=>seal.addEventListener(ev,()=>{if(timer)holdEnd(false)}));
-seal.addEventListener('contextmenu',e=>e.preventDefault());
-$('handCard').onclick=()=>toast('اضغط مطولاً على الختم نفسه');
-$('scissors').onclick=()=>{if(timer)holdEnd(false);seal.classList.add('cut');setTimeout(reveal,450)};
-let scrollAnims=null;
-function closeScroll(){
-  if(scrollAnims)return;
-  const w=$('readWrap'),p=$('readParch'),rods=w.querySelectorAll('.scroll-rod'),top=rods[0],bot=rods[1];
-  if(!p.animate){p.style.display='none';$('closedBar').style.display='';return}
-  const W=w.offsetHeight,c=W/2,topY=top.offsetTop,botY=bot.offsetTop;
-  const dTop=c-(topY+18)+1,dBot=c-botY-1,endBot=17-botY;
-  w.style.height=W+'px';
-  p.classList.add('rolling');
-  const o1={duration:1000,easing:'ease-in-out',fill:'forwards'};
-  const o2={duration:600,easing:'ease-in-out',fill:'forwards'};
-  const ph1=[
-    p.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(50% 0 50% 0)'}],o1),
-    top.animate([{transform:'translateY(0px)'},{transform:'translateY('+dTop+'px)'}],o1),
-    bot.animate([{transform:'translateY(0px)'},{transform:'translateY('+dBot+'px)'}],o1)];
-  scrollAnims={ph1:ph1,ph2:null};
-  Promise.all(ph1.map(a=>a.finished)).then(()=>{
-    if(!scrollAnims)return Promise.reject();
-    const ph2=[
-      top.animate([{transform:'translateY('+dTop+'px)'},{transform:'translateY(0px)'}],o2),
-      bot.animate([{transform:'translateY('+dBot+'px)'},{transform:'translateY('+endBot+'px)'}],o2),
-      w.animate([{height:W+'px',marginTop:'0px'},{height:'35px',marginTop:'18px'}],o2)];
-    scrollAnims.ph2=ph2;
-    return Promise.all(ph2.map(a=>a.finished));
-  }).then(()=>{
-    const z=$('closedSeal');z.style.display='flex';z.classList.remove('stamp','cut');void z.offsetWidth;z.classList.add('stamp');
-    $('closedBar').style.display='';
-  }).catch(()=>{});
-}
-function reopenScroll(){
-  const s=scrollAnims;
-  if(!s){$('readParch').style.display='';$('closedBar').style.display='none';return}
-  if(!s.ph2)return;
-  const z=$('closedSeal'),w=$('readWrap');
-  $('closedBar').style.display='none';
-  z.classList.remove('stamp');z.classList.add('cut');
-  setTimeout(()=>{z.style.display='none';z.classList.remove('cut')},450);
-  s.ph2.forEach(a=>a.reverse());
-  Promise.all(s.ph2.map(a=>a.finished)).then(()=>{
-    s.ph2.forEach(a=>a.cancel());
-    $('readParch').classList.remove('rolling');
-    s.ph1.forEach(a=>a.reverse());
-    return Promise.all(s.ph1.map(a=>a.finished));
-  }).then(()=>{
-    s.ph1.forEach(a=>a.cancel());w.style.height='';scrollAnims=null;
-  }).catch(()=>{});
-}
-$('closeScroll').onclick=closeScroll;
-$('reopenScroll').onclick=reopenScroll;
-$('writeOwn').onclick=()=>{history.replaceState(null,'',baseUrl());current=null;switchTab('write')};
-window.addEventListener('hashchange',()=>{if(!openFromHash())switchTab('write')});
-
-/* أرشيف */
-function updateCount(){const n=load().length;$('cnt').textContent=n?'('+n+')':''}
-function mk(label,fn){const b=document.createElement('button');b.className='btn-secondary sm';b.textContent=label;b.onclick=fn;return b}
-function renderArchive(){
-  const box=$('list'),a=load();box.innerHTML='';
-  if(!a.length){box.innerHTML='<div class="empty">لا توجد رسائل بعد.</div>';return}
-  const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:10px';
-  a.forEach(x=>{
-    const it=document.createElement('div');it.className='archive-item';
-    const t=document.createElement('div');t.className='t';t.textContent=(x.kind==='sent'?'✒️ مُرسلة':'📜 مستلمة')+(x.to?' — إلى: '+x.to:'')+' — '+fmt(x.d);
-    const p=document.createElement('div');p.className='p';p.textContent=x.m;
-    const acts=document.createElement('div');acts.className='acts';
-    const del=mk('🗑️ حذف',()=>{
-      if(del.dataset.s){save(load().filter(y=>y.id!==x.id));renderArchive();updateCount();$('exportCode').value=enc(load())}
-      else{del.dataset.s=1;del.textContent='تأكيد الحذف؟';setTimeout(()=>{del.dataset.s='';del.textContent='🗑️ حذف'},2500)}
-    });
-    acts.append(mk('👁️ فتح',()=>{location.hash='m='+x.code}),mk('📋 نسخ الرابط',()=>copy(baseUrl()+'#m='+x.code,'تم نسخ الرابط')),del);
-    it.append(t,p,acts);w.appendChild(it);
-  });
-  box.appendChild(w);
-}
-$('copyCode').onclick=()=>copy($('exportCode').value,'تم نسخ كود الحفظ');
-$('doImport').onclick=()=>{
-  const s=$('importCode').value.trim();
-  if(!s){toast('الصق الكود أولاً');return}
-  try{
-    const inc=dec(s);if(!Array.isArray(inc))throw 0;
-    const a=load();let n=0;
-    inc.forEach(x=>{if(x&&x.id&&typeof x.m==='string'&&!a.some(y=>y.id===x.id)){a.push({id:String(x.id),kind:x.kind==='sent'?'sent':'received',to:String(x.to||''),m:x.m,th:normTheme(x.th),d:Number(x.d)||Date.now(),code:String(x.code||'')});n++}});
-    a.sort((p,q)=>q.d-p.d);save(a);updateCount();renderArchive();$('exportCode').value=enc(a);$('importCode').value='';
-    toast('تم استرجاع '+n+' رسالة');
-  }catch(e){toast('الكود غير صالح')}
-};
-
-function syncDarkBtn(){$('darkBtn').textContent=siteDefault()==='dark'?'☀️':'🌙'}
-$('darkBtn').onclick=()=>{
-  const n=siteDefault()==='dark'?'royal':'dark';
-  try{localStorage.setItem(SITEKEY,n)}catch(e){}
-  syncDarkBtn();
-  if(!$('v-read').classList.contains('on')){setTheme(n)}
-  toast(n==='dark'?'الوضع المظلم مفعّل 🌙':'عاد الوضع الملكي ☀️');
-};
-theme=siteDefault();syncDarkBtn();
-updateCount();
-if(!openFromHash())switchTab('write');
-</script>
-</body>
-</html>
+const FONTS={
+ royal:{n:'👑 ملكي',css:"'Cinzel','Amiri',serif",sz:'18px'},
+ poetic:{n:'🪶 شعري',css:"'Cormorant Garamond','Aref Ruqaa',serif",sz:'21px'},
+ formal:{n:'📋 رسمي',cs
