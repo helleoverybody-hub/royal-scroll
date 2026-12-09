@@ -114,6 +114,12 @@ textarea.scroll-textarea,.reader-text{font-family:var(--msg-font,'Amiri',serif)}
 .blk textarea.scroll-textarea{min-height:100px;resize:none;overflow:hidden;display:block;margin-bottom:8px}
 .blk-x{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(110,70,30,.4);background:rgba(255,255,255,.5);color:#5c3a1d;font-size:12px;line-height:1;cursor:pointer;padding:0}
 body.dark-theme .blk-x{background:rgba(255,255,255,.1);color:#f3e9c9;border-color:rgba(212,175,55,.4)}
+html,body{max-width:100%;overflow-x:hidden}
+.candle-ambient{width:min(420px,100vw);height:min(420px,100vw)}
+#editor{min-height:165px;padding:10px 12px;border:1px dashed rgba(110,70,30,.4);border-radius:8px;color:var(--ink);font-family:'Cinzel','Amiri',serif;font-size:18px;line-height:30px;white-space:pre-wrap;word-break:break-word;outline:none;background:repeating-linear-gradient(transparent,transparent 29px,rgba(120,80,40,.14) 30px);-webkit-user-select:text;user-select:text}
+#editor.empty:before{content:attr(data-ph);color:#8a7656;pointer-events:none}
+body.dark-theme #editor{background-color:rgba(255,255,255,.07);color:#f3e9c9;border-color:rgba(212,175,55,.4);background-image:repeating-linear-gradient(transparent,transparent 29px,rgba(212,175,55,.16) 30px)}
+body.dark-theme #editor.empty:before{color:#a79a78}
 </style>
 </head>
 <body>
@@ -161,7 +167,7 @@ body.dark-theme .blk-x{background:rgba(255,255,255,.1);color:#f3e9c9;border-colo
         <input class="royal-input" id="from" maxlength="40" placeholder="من؟ (اسمك، واتركه فارغاً لتظهر: شخص مجهول)">
         <input class="royal-input" id="to" maxlength="60" placeholder="إلى من؟ (اسم المستلم)">
         <div class="textarea-wrap">
-          <div id="blocks"></div>
+          <div id="editor" contenteditable="true" dir="auto" data-ph="اكتب رسالتك هنا..." spellcheck="false"></div>
           <span class="quill-float" id="quill">🪶</span>
         </div>
       </div>
@@ -304,11 +310,11 @@ $('langSelect').onchange=function(){toast('اللغات الأخرى قريبا�
 let writeAnims=null;
 $('sealBtn').onclick=()=>{
   if(writeAnims)return;
-  const bl=[...$('blocks').querySelectorAll('textarea')].map(t=>[normFont(t.dataset.f),t.value.trim()]).filter(x=>x[1]);
+  const bl=serializeEditor();
   if(!bl.length){toast('اكتب رسالتك أولاً');return}
-  const m=bl.map(x=>x[1]).join('\n\n');
-  if(m.length>2500){toast('الرسالة طويلة جداً، اختصرها قليلاً');return}
-  const p={fr:$('from').value.trim(),to:$('to').value.trim(),m,b:bl,th:theme,d:Date.now()},code=enc(p),id=hashId(code);
+  const m=bl.map(x=>x[1]).join('');
+if(m.length>2500){toast('الرسالة طويلة جداً، اختصرها قليلاً');return}
+  const p={fr:$('from').value.trim(),to:$('to').value.trim(),m,b:bl,v:2,th:theme,d:Date.now()},code=enc(p),id=hashId(code);
   try{localStorage.setItem(NAMEKEY,p.fr)}catch(e){}
   lastLink=baseUrl()+'#m='+code;
   const a=load();
@@ -342,7 +348,7 @@ function openFromHash(){
   try{p=dec(m[1]);if(typeof p.m!=='string')throw 0}catch(e){toast('الرابط غير صالح أو ناقص');history.replaceState(null,'',baseUrl());return false}
   let bl=Array.isArray(p.b)?p.b.filter(x=>Array.isArray(x)&&typeof x[1]==='string').map(x=>[normFont(x[0]),x[1]]):[];
   if(!bl.length)bl=[[normFont(p.f),p.m]];
-  current={id:hashId(m[1]),code:m[1],to:p.to||'',fr:p.fr||'',m:p.m,b:bl,th:normTheme(p.th),f:normFont(p.f),d:p.d};
+  current={id:hashId(m[1]),code:m[1],to:p.to||'',fr:p.fr||'',m:p.m,b:bl,v:p.v===2?2:1,th:normTheme(p.th),f:normFont(p.f),d:p.d};
   $('rTo').textContent=current.to?'إلى: '+current.to:'رسالة إليك';
   $('sealedStage').style.display='';$('openStage').style.display='none';if(scrollAnims){scrollAnims.dead=true;scrollAnims.ph1.forEach(a=>a.cancel());if(scrollAnims.ph2)scrollAnims.ph2.forEach(a=>a.cancel());scrollAnims=null}
   $('readParch').style.display='';
@@ -359,7 +365,13 @@ function reveal(){
   $('sealedStage').style.display='none';$('openStage').style.display='';
   $('rMeta').textContent='من: '+(current.fr||'شخص مجهول')+(current.to?' — إلى: '+current.to:'')+' — '+fmt(current.d);
   const rt=$('rText');rt.innerHTML='';
-  current.b.forEach(x=>{const d=document.createElement('div'),F=FONTS[normFont(x[0])];d.style.cssText='white-space:pre-wrap;margin-bottom:12px;line-height:1.9;font-family:'+F.css+';font-size:'+F.sz;d.textContent=x[1];rt.appendChild(d)});
+  if(current.v===2){
+    const d=document.createElement('div');d.setAttribute('dir','auto');d.style.cssText='white-space:pre-wrap;word-break:break-word;line-height:1.9';
+    current.b.forEach(x=>{const sp=document.createElement('span'),F=FONTS[normFont(x[0])];sp.style.fontFamily=F.css;sp.style.fontSize=F.sz;sp.textContent=x[1];d.appendChild(sp)});
+    rt.appendChild(d);
+  }else{
+    current.b.forEach(x=>{const d=document.createElement('div'),F=FONTS[normFont(x[0])];d.style.cssText='white-space:pre-wrap;margin-bottom:12px;line-height:1.9;font-family:'+F.css+';font-size:'+F.sz;d.textContent=x[1];rt.appendChild(d)});
+  }
   const a=load();
   if(!a.some(x=>x.id===current.id)){a.unshift({id:current.id,kind:'received',to:current.to,fr:current.fr,m:current.m,th:current.th,f:current.f,d:current.d,code:current.code});save(a);updateCount()}
   toast('انكسر الختم، وحُفظت الرسالة 📜');
@@ -478,61 +490,85 @@ $('darkBtn').onclick=()=>{
   toast(n==='dark'?'الوضع المظلم مفعّل 🌙':'عاد الوضع الملكي ☀️');
 };
 theme=siteDefault();syncDarkBtn();
-let activeTa=null,mirror=null;
-function styleTa(ta){const F=FONTS[normFont(ta.dataset.f)];ta.style.fontFamily=F.css;ta.style.fontSize=F.sz}
-function fit(ta){ta.style.height='auto';ta.style.height=Math.max(100,ta.scrollHeight+2)+'px'}
-function syncChips(){const k=activeTa?normFont(activeTa.dataset.f):font;document.querySelectorAll('#fontChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.f===k))}
-function updateX(){const n=$('blocks').children.length;document.querySelectorAll('.blk-x').forEach(b=>b.style.display=n>1?'':'none')}
-function addBlock(f,text,after){
-  const wrap=document.createElement('div');wrap.className='blk';
-  const ta=document.createElement('textarea');ta.className='scroll-textarea';ta.dataset.f=normFont(f);ta.maxLength=1500;
-  ta.placeholder=$('blocks').children.length?'فقرة جديدة...':'اكتب رسالتك هنا...';ta.value=text||'';
-  styleTa(ta);
-  const x=document.createElement('button');x.className='blk-x';x.type='button';x.textContent='✕';
-  x.onclick=()=>{
-    wrap.remove();
-    if(!$('blocks').children.length)addBlock(font,'');
-    if(!activeTa||!activeTa.isConnected)activeTa=$('blocks').lastElementChild.querySelector('textarea');
-    syncChips();updateX();moveQuill();
-  };
-  wrap.append(ta,x);
-  if(after&&after.parentNode)after.after(wrap);else $('blocks').appendChild(wrap);
-  ta.addEventListener('focus',()=>{activeTa=ta;syncChips();moveQuill()});
-  ta.addEventListener('input',()=>{fit(ta);moveQuill();const q=$('quill');q.classList.add('quill-writing');clearTimeout(ta._qt);ta._qt=setTimeout(()=>q.classList.remove('quill-writing'),400)});
-  ['keyup','click','scroll'].forEach(ev=>ta.addEventListener(ev,moveQuill));
-  setTimeout(()=>fit(ta),0);updateX();
-  return ta;
+const ed=$('editor');let savedRange=null;
+const FKEY={royal:'cinzel',poetic:'cormorant',formal:'cairo',romance:'dancing'};
+function keyFromCss(v){v=(v||'').toLowerCase();for(const k in FKEY){if(v.indexOf(FKEY[k])>=0)return k}return null}
+function fontOfNode(n){
+  n=n.nodeType===3?n.parentNode:n;
+  while(n&&n!==ed){const k=n.style&&keyFromCss(n.style.fontFamily);if(k)return k;n=n.parentNode}
+  return 'royal';
 }
-function resetBlocks(){$('blocks').innerHTML='';activeTa=addBlock(font,'');syncChips();setTimeout(moveQuill,100)}
+function normalizeEditor(){
+  ed.querySelectorAll('[style]').forEach(el=>{const k=keyFromCss(el.style.fontFamily);if(k)el.style.fontSize=FONTS[k].sz});
+}
+function serializeEditor(){
+  const runs=[];
+  function push(f,t){if(!t)return;const l=runs[runs.length-1];if(l&&l[0]===f)l[1]+=t;else runs.push([f,t])}
+  (function walk(n){
+    if(n.nodeType===3){push(fontOfNode(n),n.nodeValue.replace(/\u200b/g,''));return}
+    if(n.nodeName==='BR'){push(fontOfNode(n),'\n');return}
+    if((n.nodeName==='DIV'||n.nodeName==='P')&&n!==ed&&runs.length&&!/\n$/.test(runs[runs.length-1][1]))push(runs[runs.length-1][0],'\n');
+    n.childNodes.forEach(walk);
+  })(ed);
+  while(runs.length&&/^\s*$/.test(runs[runs.length-1][1])){runs.pop()}
+  if(runs.length)runs[runs.length-1][1]=runs[runs.length-1][1].replace(/\s+$/,'');
+  while(runs.length&&!runs[0][1].trim()&&runs[0][1].indexOf('\n')>=0){runs.shift()}
+  return runs.filter(x=>x[1]);
+}
+function updatePh(){ed.classList.toggle('empty',!ed.textContent.replace(/\u200b/g,'').trim()&&!ed.querySelector('br'))}
+function currentFont(){
+  try{const k=keyFromCss(document.queryCommandValue('fontName'));if(k)return k}catch(e){}
+  return font;
+}
+function syncChips(){const k=currentFont();document.querySelectorAll('#fontChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.f===k))}
+function resetBlocks(){ed.innerHTML='';updatePh();savedRange=null;syncChips();setTimeout(moveQuill,100)}
 function pickFont(k){
   font=k;
-  if(!activeTa||!activeTa.isConnected)activeTa=$('blocks').querySelector('textarea');
-  if(activeTa.value.trim()&&normFont(activeTa.dataset.f)!==k){
-    activeTa=addBlock(k,'',activeTa.parentNode);activeTa.focus();
-  }else{activeTa.dataset.f=k;styleTa(activeTa);fit(activeTa);activeTa.focus()}
+  ed.focus();
+  if(savedRange){const s=getSelection();s.removeAllRanges();s.addRange(savedRange)}
+  try{document.execCommand('styleWithCSS',false,true);document.execCommand('fontName',false,FONTS[k].css)}catch(e){}
+  normalizeEditor();
+  const s=getSelection();if(s.rangeCount)savedRange=s.getRangeAt(0).cloneRange();
   syncChips();setTimeout(moveQuill,60);
 }
 function moveQuill(){
-  const ta=activeTa,q=$('quill'),wrap=q.parentNode;
-  if(!ta||!ta.isConnected||!ta.offsetWidth)return;
-  if(!mirror){mirror=document.createElement('div');document.body.appendChild(mirror)}
-  const cs=getComputedStyle(ta);
-  ['fontFamily','fontSize','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','direction','textAlign'].forEach(k=>{mirror.style[k]=cs[k]});
-  mirror.style.position='absolute';mirror.style.visibility='hidden';mirror.style.left='-9999px';mirror.style.top='0';
-  mirror.style.whiteSpace='pre-wrap';mirror.style.wordWrap='break-word';mirror.style.boxSizing='border-box';mirror.style.borderStyle='solid';mirror.style.width=ta.offsetWidth+'px';
-  mirror.textContent=ta.value.substring(0,ta.selectionStart);
-  const sp=document.createElement('span');sp.textContent='\u200b';mirror.appendChild(sp);
-  const x=sp.offsetLeft,y=sp.offsetTop-ta.scrollTop,r=ta.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  const q=$('quill'),wrap=q.parentNode,s=getSelection();
+  if(!ed.offsetWidth)return;
+  let r=null;
+  if(s.rangeCount&&ed.contains(s.anchorNode)){
+    const rg=s.getRangeAt(0).cloneRange();rg.collapse(false);
+    const rs=rg.getClientRects();r=rs.length?rs[rs.length-1]:rg.getBoundingClientRect();
+    if(!r||(!r.width&&!r.height&&!r.left&&!r.top))r=null;
+  }
+  const w=wrap.getBoundingClientRect(),e=ed.getBoundingClientRect();
   q.style.bottom='auto';
-  q.style.left=(r.left-w.left+Math.max(4,Math.min(ta.clientWidth-30,x-8)))+'px';
-  q.style.top=(r.top-w.top+Math.max(4,Math.min(ta.clientHeight-30,y+2)))+'px';
+  if(!r){q.style.left=(e.left-w.left+e.width-34)+'px';q.style.top=(e.top-w.top+8)+'px';return}
+  q.style.left=(r.left-w.left-8+(r.width||0)*0)+'px';
+  q.style.top=(Math.max(e.top,r.top)-w.top+2)+'px';
 }
+ed.addEventListener('beforeinput',e=>{
+  if(e.inputType==='insertParagraph'){e.preventDefault();document.execCommand('insertLineBreak')}
+});
+ed.addEventListener('paste',e=>{
+  e.preventDefault();
+  const t=(e.clipboardData||window.clipboardData).getData('text/plain');
+  document.execCommand('insertText',false,t);
+});
+ed.addEventListener('input',()=>{
+  updatePh();normalizeEditor();moveQuill();
+  const q=$('quill');q.classList.add('quill-writing');clearTimeout(ed._qt);ed._qt=setTimeout(()=>q.classList.remove('quill-writing'),400);
+});
+document.addEventListener('selectionchange',()=>{
+  const s=getSelection();
+  if(s.rangeCount&&ed.contains(s.anchorNode)){savedRange=s.getRangeAt(0).cloneRange();syncChips();moveQuill()}
+});
 window.addEventListener('resize',moveQuill);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(activeTa)fit(activeTa);moveQuill()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveQuill);
 (function(){
   const box=$('fontChips');
   Object.keys(FONTS).forEach(k=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=FONTS[k].n;b.dataset.f=k;
+    const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=FONTS[k].n;b.dataset.f=k;
+    b.addEventListener('mousedown',e=>e.preventDefault());
     b.onclick=()=>pickFont(k);box.appendChild(b);
   });
   try{const n=localStorage.getItem(NAMEKEY);if(n)$('from').value=n}catch(e){}
