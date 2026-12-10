@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحادثة المختومة — الرسائل الملكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg-dark:#140d08;--bg-warm:#24160e;--pl:#f4e4c1;--pm:#e6cfa1;--pd:#c9a870;--ink:#2b180a;--wax:#9b111e;--waxd:#630811;--gold:#d4af37;--gs:rgba(212,175,55,.25);--love:#ff6b8b;--tl:#f7ebd2;--muted:#bfa882}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:'Georgia','Amiri','Traditional Arabic',serif;background:radial-gradient(circle at 50% 25%,#362012 0%,var(--bg-warm) 45%,var(--bg-dark) 100%);color:var(--tl);display:flex;flex-direction:column;align-items:center;overflow-x:hidden;position:relative;transition:background .6s}
+body.love-theme{background:radial-gradient(circle at 50% 25%,#3d1422 0%,#240b14 50%,#12050a 100%)}
+.candle-ambient{position:fixed;top:-60px;left:50%;transform:translateX(-50%);width:420px;height:420px;background:radial-gradient(circle,rgba(255,183,77,.22) 0%,rgba(255,120,30,.08) 45%,transparent 72%);pointer-events:none;z-index:0;animation:candleFlicker 3.2s infinite alternate ease-in-out}
+@keyframes candleFlicker{0%{transform:translateX(-50%) scale(.96);opacity:.78}50%{transform:translateX(-49%) scale(1.04);opacity:1}100%{transform:translateX(-51%) scale(.98);opacity:.85}}
+.hearts-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;display:none}
+body.love-theme .hearts-layer{display:block}
+.floating-heart{position:absolute;bottom:-30px;color:rgba(255,107,139,.25);font-size:18px;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-108vh) rotate(25deg);opacity:0}}
+.top-bar{width:100%;max-width:540px;padding:12px 14px 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;z-index:5}
+.brand{display:flex;align-items:center;gap:8px}
+.candle-icon{font-size:22px;filter:drop-shadow(0 0 8px rgba(255,190,80,.9));animation:flameDance 1.6s infinite alternate ease-in-out}
+@keyframes flameDance{0%{transform:scale(.95) rotate(-2deg)}100%{transform:scale(1.08) rotate(2deg)}}
+.brand-title{font-size:16px;font-weight:bold;color:var(--gold)}
+.stats-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill-badge{background:rgba(255,255,255,.08);border:1px solid var(--gs);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--tl);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pill-badge:active{transform:scale(.96)}
+select.lang-select{background:rgba(25,15,10,.9);color:var(--gold);border:1px solid var(--gs);border-radius:999px;padding:5px 10px;font-size:12px;outline:none}
+.nav-strip{width:100%;max-width:540px;padding:4px 14px 10px;display:flex;gap:6px;overflow-x:auto;z-index:5}
+.nav-btn{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.22);color:var(--tl);padding:6px 11px;border-radius:10px;font-size:12px;font-family:inherit;white-space:nowrap;cursor:pointer}
+.nav-btn.active{background:rgba(212,175,55,.22);border-color:var(--gold);color:#fff3d1;font-weight:bold}
+.nav-btn.support-cta{border-color:rgba(255,107,139,.5);background:rgba(155,17,30,.28);color:#ffd6df}
+.container{width:100%;max-width:540px;padding:6px 14px 36px;z-index:3;display:flex;flex-direction:column;gap:14px}
+.view{display:none;flex-direction:column;gap:14px}
+.view.on{display:flex}
+.scroll-rod{height:18px;background:linear-gradient(180deg,#5c3a1d 0%,#8f5d32 45%,#3d2410 100%);border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.6);position:relative;z-index:3}
+.scroll-rod::before,.scroll-rod::after{content:'';position:absolute;top:-2px;width:14px;height:22px;background:radial-gradient(circle,var(--gold),#7c5c12);border-radius:4px}
+.scroll-rod::before{left:-4px}.scroll-rod::after{right:-4px}
+.parchment-body{background:radial-gradient(circle at top left,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at bottom right,rgba(139,90,43,.25),transparent 50%),linear-gradient(180deg,var(--pl) 0%,var(--pm) 60%,var(--pd) 100%);color:var(--ink);margin:-3px 10px;padding:20px 18px;box-shadow:inset 0 0 28px rgba(101,67,33,.45),0 12px 30px rgba(0,0,0,.55);border-left:2px solid rgba(120,80,35,.35);border-right:2px solid rgba(120,80,35,.35);position:relative;overflow:hidden}
+body.love-theme .parchment-body{background:radial-gradient(circle at top left,rgba(255,255,255,.4),transparent 45%),linear-gradient(180deg,#fbe0e4,#f1c3cd 60%,#d9a0ad)}
+.theme-selector{display:flex;gap:8px;margin-bottom:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.theme-chips{display:flex;gap:6px}
+.chip{border:1px solid rgba(92,58,29,.35);background:rgba(255,255,255,.4);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12px;font-family:inherit;cursor:pointer}
+.chip.active{background:#5c3a1d;color:#f7ebd2;font-weight:bold}
+.royal-input{width:100%;background:rgba(255,250,240,.65);border:1px solid rgba(110,70,30,.35);border-radius:8px;padding:8px 10px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;margin-bottom:10px}
+.textarea-wrap{position:relative}
+textarea.scroll-textarea{width:100%;min-height:165px;background:repeating-linear-gradient(transparent,transparent 29px,rgba(120,80,40,.14) 30px);border:1px dashed rgba(110,70,30,.4);border-radius:8px;padding:10px 12px;color:var(--ink);font-family:inherit;font-size:17px;line-height:30px;resize:vertical;outline:none}
+.quill-float{position:absolute;bottom:10px;left:12px;font-size:26px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.quill-writing{animation:quill .35s infinite alternate ease-in-out}
+@keyframes quill{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(5px,-5px) rotate(6deg)}}
+.btn-primary{width:100%;background:linear-gradient(135deg,#a81322 0%,#6e0913 100%);color:#fff3d6;border:1px solid var(--gold);border-radius:12px;padding:13px 16px;font-size:16px;font-weight:bold;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(155,17,30,.45);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{background:rgba(212,175,55,.16);border:1px solid var(--gold);color:#ffe9b3;border-radius:10px;padding:10px 14px;font-size:14px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-secondary.sm{padding:5px 10px;font-size:12px}
+.sealed-stage{text-align:center;padding:14px 8px 6px}
+.seal-title{font-size:18px;font-weight:bold;color:#4a1c09;margin:0 0 6px}
+.seal-sub{font-size:13px;color:#6b3d1e;margin:0 0 14px}
+.wax-seal-btn{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d42032,var(--wax) 55%,var(--waxd) 100%);border:4px solid #780914;box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 2px 8px rgba(255,180,180,.35);display:flex;align-items:center;justify-content:center;color:#f7d694;font-size:36px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.wax-seal-btn.stamp{animation:stamp .65s cubic-bezier(.22,1,.36,1)}
+.wax-seal-btn.breaking{animation:shake .25s infinite}
+.wax-seal-btn.cut{animation:cut .5s forwards}
+@keyframes stamp{0%{transform:scale(2.2);opacity:0}65%{transform:scale(.92);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:rotate(-3deg) scale(.97)}50%{transform:rotate(3deg) scale(1.02)}100%{transform:rotate(-3deg) scale(.97)}}
+@keyframes cut{0%{transform:scale(1)}40%{transform:scale(1.15) rotate(8deg)}100%{transform:scale(0);opacity:0}}
+.unlock-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.unlock-card{background:rgba(92,58,29,.12);border:1px solid rgba(92,58,29,.35);border-radius:12px;padding:10px 8px;cursor:pointer;color:var(--ink);text-align:center;font-family:inherit;font-size:14px}
+.unlock-card:active{transform:scale(.97)}
+.unlock-card.scissors{background:rgba(155,17,30,.12);border-color:rgba(155,17,30,.45)}
+.progress-track{width:100%;height:10px;background:rgba(60,32,12,.2);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#9b111e,#d4af37)}
+.in-scroll-ad{margin-top:14px;padding:9px 10px;border:1px dashed rgba(110,70,30,.45);border-radius:8px;background:rgba(255,248,231,.55);text-align:center;font-size:12px;color:#5c3a1d}
+.ad-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:rgba(92,58,29,.15);margin-bottom:3px}
+.reader-text{font-size:18px;line-height:31px;white-space:pre-wrap;word-break:break-word;min-height:120px;color:var(--ink)}
+.reader-meta{font-size:12px;color:#6b4423;border-bottom:1px solid rgba(110,70,30,.25);padding-bottom:6px;margin-bottom:10px}
+.share-panel{background:rgba(255,255,255,.06);border:1px solid var(--gs);border-radius:14px;padding:14px;display:none;flex-direction:column;gap:10px}
+.share-panel.on{display:flex}
+.link-box{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--gs);color:#ffe8a3;border-radius:8px;padding:9px;font-size:12px;direction:ltr}
+.panel-card{background:rgba(28,17,11,.92);border:1px solid var(--gs);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel-title{margin:0;font-size:17px;color:var(--gold)}
+.panel-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.8}
+.reward-item{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.archive-item{background:rgba(244,228,193,.08);border:1px solid var(--gs);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.archive-item .t{font-size:12px;color:var(--muted)}
+.archive-item .p{font-size:15px;line-height:1.7;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.code{width:100%;min-height:90px;background:rgba(0,0,0,.35);border:1px solid var(--gs);color:#ffe8a3;border-radius:8px;padding:9px;font-size:12px;direction:ltr;font-family:monospace}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#3b2010;border:1px solid var(--gold);color:#fff3d1;padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;display:none;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+.empty{text-align:center;color:var(--muted);padding:14px 0;font-size:14px}
+
+body.dark-theme{background:radial-gradient(circle at 50% 25%,#1b2438 0%,#0b0f18 55%,#05070b 100%)}
+body.dark-theme .candle-ambient{background:radial-gradient(circle,rgba(130,160,255,.18) 0%,transparent 70%)}
+body.dark-theme .parchment-body{background:radial-gradient(circle at top left,rgba(130,150,210,.2),transparent 45%),linear-gradient(180deg,#252d41,#181d2b 60%,#0f131d);color:#efe4c4;box-shadow:inset 0 0 28px rgba(0,0,0,.6),0 12px 30px rgba(0,0,0,.7);border-color:rgba(212,175,55,.3)}
+body.dark-theme .royal-input,body.dark-theme textarea.scroll-textarea{background-color:rgba(255,255,255,.07);color:#f3e9c9;border-color:rgba(212,175,55,.4)}
+body.dark-theme textarea.scroll-textarea{background-image:repeating-linear-gradient(transparent,transparent 29px,rgba(212,175,55,.16) 30px)}
+body.dark-theme .royal-input::placeholder,body.dark-theme textarea.scroll-textarea::placeholder{color:#a79a78}
+body.dark-theme .seal-title{color:#f3d98a}
+body.dark-theme .seal-sub,body.dark-theme .theme-selector span{color:#cdbf98}
+body.dark-theme .reader-text{color:#f3e9c9}
+body.dark-theme .reader-meta{color:#bfae80;border-color:rgba(212,175,55,.25)}
+body.dark-theme .in-scroll-ad{background:rgba(255,255,255,.06);color:#cdbf98;border-color:rgba(212,175,55,.3)}
+body.dark-theme .chip{background:rgba(255,255,255,.08);color:#f3e9c9;border-color:rgba(212,175,55,.35)}
+body.dark-theme .chip.active{background:var(--gold);color:#1a1405}
+body.dark-theme .unlock-card{background:rgba(255,255,255,.07);color:#f3e9c9;border-color:rgba(212,175,55,.35)}
+body.dark-theme .unlock-card.scissors{background:rgba(155,17,30,.3)}
+body.dark-theme .progress-track{background:rgba(255,255,255,.12)}
+.parchment-body>*{transition:opacity .4s ease}
+.parchment-body.rolling{overflow:hidden}
+.parchment-body.rolling>*{opacity:0;transition:opacity .3s ease}
+#readWrap,#writeWrap{position:relative}
+.closed-seal{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;font-size:24px;z-index:6;cursor:default;display:none}
+textarea.scroll-textarea,.reader-text{font-family:var(--msg-font,'Amiri',serif)}
+.quill-float{transition:left .12s linear,top .12s linear}
+.blk{position:relative}
+.blk textarea.scroll-textarea{min-height:100px;resize:none;overflow:hidden;display:block;margin-bottom:8px}
+.blk-x{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(110,70,30,.4);background:rgba(255,255,255,.5);color:#5c3a1d;font-size:12px;line-height:1;cursor:pointer;padding:0}
+body.dark-theme .blk-x{background:rgba(255,255,255,.1);color:#f3e9c9;border-color:rgba(212,175,55,.4)}
+html,body{max-width:100%;overflow-x:hidden}
+.candle-ambient{width:min(420px,100vw);height:min(420px,100vw)}
+#editor{min-height:165px;padding:10px 12px;border:1px dashed rgba(110,70,30,.4);border-radius:8px;color:var(--ink);font-family:'Cinzel','Amiri',serif;font-size:18px;line-height:30px;white-space:pre-wrap;word-break:break-word;outline:none;background:repeating-linear-gradient(transparent,transparent 29px,rgba(120,80,40,.14) 30px);-webkit-user-select:text;user-select:text}
+#editor.empty:before{content:attr(data-ph);color:#8a7656;pointer-events:none}
+body.dark-theme #editor{background-color:rgba(255,255,255,.07);color:#f3e9c9;border-color:rgba(212,175,55,.4);background-image:repeating-linear-gradient(transparent,transparent 29px,rgba(212,175,55,.16) 30px)}
+body.dark-theme #editor.empty:before{color:#a79a78}
+.feed{max-height:50vh;min-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:10px;background:rgba(0,0,0,.2);border-radius:14px;border:1px solid var(--gs)}
+.bub{max-width:90%;border-radius:14px;padding:9px 12px;border:1px solid var(--gold);font-size:15px}
+.bub.mine{align-self:flex-start;background:linear-gradient(180deg,var(--pl),var(--pm));color:var(--ink)}
+.bub.theirs{align-self:flex-end;background:linear-gradient(180deg,#f7ecd0,#e9d6ad);color:var(--ink)}
+.bub.sealed{background:linear-gradient(135deg,#4a151b,#2b0c10);color:#f7ebd2;text-align:center}
+.bub .who{font-size:12px;opacity:.75;margin-bottom:4px}
+.bub .txt{white-space:pre-wrap;word-break:break-word;line-height:1.9}
+.bub .tools{display:flex;gap:10px;font-size:12px;opacity:.75;margin-top:4px}
+.bub .tools button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:2px 4px;text-decoration:underline}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.sheet.on{display:flex}
+.sheet .panel-card{width:100%;max-width:440px;max-height:80vh;overflow:auto}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.room-item{background:rgba(244,228,193,.08);border:1px solid var(--gs);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.room-item .t{font-size:16px;color:var(--tl)}.room-item .s{font-size:12px;color:var(--muted)}
+#v-room #editor{min-height:80px}
+</style>
+</head>
+<body>
+<div class="candle-ambient"></div>
+<header class="top-bar">
+  <div class="brand"><span class="candle-icon">🕯️</span><span class="brand-title">المحادثة المختومة</span></div>
+  <div class="stats-row">
+    <a class="pill-badge" href="./" style="text-decoration:none;color:inherit">✒️ الرسائل</a>
+    <div class="pill-badge" id="darkBtn">🌙</div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="view on" id="v-load"><div class="panel-card"><p id="loadMsg">جارٍ الاتصال...</p></div></section>
+
+  <section class="view" id="v-home">
+    <div class="panel-card">
+      <h3 class="panel-title">👤 اسمك</h3>
+      <input class="royal-input" id="myName" maxlength="40" placeholder="اسمك الذي يراه الآخرون (أو يبقى: شخص مجهول)" style="margin:0">
+    </div>
+    <div class="panel-card">
+      <h3 class="panel-title">🏛️ غرفك</h3>
+      <div id="roomList"></div>
+    </div>
+    <div class="panel-card">
+      <h3 class="panel-title">➕ غرفة جديدة</h3>
+      <input class="royal-input" id="newTitle" maxlength="50" placeholder="اسم الغرفة (اختياري)" style="margin:0">
+      <div class="row2"><span style="font-size:14px">عدد الأشخاص:</span>
+        <select class="lang-select" id="maxSel"><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select>
+      </div>
+      <button class="btn-primary" id="createBtn">🔏 أنشئ الغرفة</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-join">
+    <div class="panel-card">
+      <h3 class="panel-title" id="joinTitle">دعوة إلى غرفة</h3>
+      <p>اكتب اسمك لتنضم إلى هذه الغرفة.</p>
+      <input class="royal-input" id="joinName" maxlength="40" placeholder="اسمك" style="margin:0">
+      <button class="btn-primary" id="joinBtn">انضم إلى الغرفة</button>
+      <button class="btn-secondary" id="joinBack">رجوع</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-room">
+    <div class="panel-card">
+      <h3 class="panel-title"><span id="roomTitle"></span><span id="roomCount" style="font-size:13px;color:var(--muted)"></span></h3>
+      <div class="row2">
+        <button class="btn-secondary sm" id="backBtn">→ الغرف</button>
+        <button class="btn-secondary sm" id="inviteBtn">🔗 دعوة</button>
+        <button class="btn-secondary sm" id="membersBtn">👥 الأعضاء</button>
+      </div>
+    </div>
+    <div class="feed" id="feed"><div class="empty" id="feedEmpty">لا رسائل بعد. اكتب أول رسالة مختومة.</div></div>
+    <div class="parchment-body" style="margin:0;border-radius:12px">
+      <div class="theme-selector"><span style="font-size:13px">الخط:</span><div class="theme-chips" id="fontChips" style="flex-wrap:wrap"></div></div>
+      <div id="editor" contenteditable="true" dir="auto" data-ph="اكتب رسالتك..." spellcheck="false"></div>
+    </div>
+    <button class="btn-primary" id="sendBtn">🔏 اختم وأرسل</button>
+  </section>
+</main>
+
+<div class="sheet" id="sheet"><div class="panel-card"><h3 class="panel-title">👥 الأعضاء</h3><div id="memberList"></div><button class="btn-secondary" id="leaveBtn">🚪 مغادرة الغرفة</button><button class="btn-secondary" id="sheetClose">إغلاق</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const HOLD_MS=10000;               // مدة كسر الختم بالضغط
+const FBV='11.0.2';
+const firebaseConfig={apiKey:"AIzaSyCk-0QCUjbvugv2kO9mwP2PP0wdSZGcO5A",authDomain:"royal-scroll.firebaseapp.com",projectId:"royal-scroll",storageBucket:"royal-scroll.firebasestorage.app",messagingSenderId:"559692214027",appId:"1:559692214027:web:b875d22f31ae479eee3c0e"};
+const SITEKEY='royal_scroll_site_theme',NAMEKEY='royal_scroll_my_name';
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
+function copy(text,ok){const done=()=>toast(ok||'تم النسخ');function fb(){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('انسخ يدوياً')}t.remove()}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}
+function fail(e){console.error(e);const c=(e&&e.code)||'';
+  if(c.includes('permission'))toast('لا تملك الصلاحية: راجع قواعد الأمان في Firebase');
+  else if(c.includes('auth/'))toast('تعذر الدخول المجهول: تأكد من تفعيله ومن النطاق المصرّح');
+  else toast('خطأ: '+String((e&&e.message)||e).slice(0,80))}
+
+/* ---------- المظهر ---------- */
+function siteDefault(){try{return localStorage.getItem(SITEKEY)==='dark'?'dark':'royal'}catch(e){return'royal'}}
+function setTheme(t){document.body.classList.toggle('dark-theme',t==='dark');$('darkBtn').textContent=t==='dark'?'☀️':'🌙'}
+$('darkBtn').onclick=()=>{const n=siteDefault()==='dark'?'royal':'dark';try{localStorage.setItem(SITEKEY,n)}catch(e){}setTheme(n)};
+setTheme(siteDefault());
+function myName(){try{return(localStorage.getItem(NAMEKEY)||'').trim()}catch(e){return''}}
+function setMyName(n){try{localStorage.setItem(NAMEKEY,n.trim())}catch(e){}}
+
+/* ---------- الخطوط والمحرر ---------- */
+const FONTS={
+ royal:{n:'👑 ملكي',css:"'Cinzel','Amiri',serif",sz:'18px'},
+ poetic:{n:'🪶 شعري',css:"'Cormorant Garamond','Aref Ruqaa',serif",sz:'21px'},
+ formal:{n:'📋 رسمي',css:"'Cairo','Segoe UI',sans-serif",sz:'16px'},
+ romance:{n:'💞 رومانسي',css:"'Dancing Script','Lateef',cursive",sz:'22px'}};
+const FKEY={royal:'cinzel',poetic:'cormorant',formal:'cairo',romance:'dancing'};
+function normFont(f){return FONTS[f]?f:'royal'}
+function keyFromCss(v){v=(v||'').toLowerCase();for(const k in FKEY){if(v.indexOf(FKEY[k])>=0)return k}return null}
+const ed=$('editor');let savedRange=null,font='royal';
+function fontOfNode(n){n=n.nodeType===3?n.parentNode:n;while(n&&n!==ed){const k=n.style&&keyFromCss(n.style.fontFamily);if(k)return k;n=n.parentNode}return'royal'}
+function normalizeEditor(){ed.querySelectorAll('[style]').forEach(el=>{const k=keyFromCss(el.style.fontFamily);if(k)el.style.fontSize=FONTS[k].sz})}
+function serializeEditor(){
+  const runs=[];function push(f,t){if(!t)return;const l=runs[runs.length-1];if(l&&l[0]===f)l[1]+=t;else runs.push([f,t])}
+  (function walk(n){
+    if(n.nodeType===3){push(fontOfNode(n),n.nodeValue.replace(/\u200b/g,''));return}
+    if(n.nodeName==='BR'){push(fontOfNode(n),'\n');return}
+    if((n.nodeName==='DIV'||n.nodeName==='P')&&n!==ed&&runs.length&&!/\n$/.test(runs[runs.length-1][1]))push(runs[runs.length-1][0],'\n');
+    n.childNodes.forEach(walk);
+  })(ed);
+  while(runs.length&&/^\s*$/.test(runs[runs.length-1][1]))runs.pop();
+  if(runs.length)runs[runs.length-1][1]=runs[runs.length-1][1].replace(/\s+$/,'');
+  return runs.filter(x=>x[1]);
+}
+function updatePh(){ed.classList.toggle('empty',!ed.textContent.replace(/\u200b/g,'').trim()&&!ed.querySelector('br'))}
+function currentFont(){try{const k=keyFromCss(document.queryCommandValue('fontName'));if(k)return k}catch(e){}return font}
+function syncChips(){const k=currentFont();document.querySelectorAll('#fontChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.f===k))}
+function pickFont(k){font=k;ed.focus();if(savedRange){const s=getSelection();s.removeAllRanges();s.addRange(savedRange)}
+  try{document.execCommand('styleWithCSS',false,true);document.execCommand('fontName',false,FONTS[k].css)}catch(e){}
+  normalizeEditor();const s=getSelection();if(s.rangeCount)savedRange=s.getRangeAt(0).cloneRange();syncChips()}
+ed.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'){e.preventDefault();document.execCommand('insertLineBreak')}});
+ed.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+ed.addEventListener('input',()=>{updatePh();normalizeEditor()});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode)){savedRange=s.getRangeAt(0).cloneRange();syncChips()}});
+Object.keys(FONTS).forEach(k=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=FONTS[k].n;b.dataset.f=k;b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>pickFont(k);$('fontChips').appendChild(b)});
+updatePh();syncChips();
+function renderRuns(el,b){b.forEach(r=>{const sp=document.createElement('span'),F=FONTS[normFont(r[0])];sp.style.fontFamily=F.css;sp.style.fontSize=F.sz;sp.textContent=r[1];el.appendChild(sp)})}
+
+/* ---------- الاتصال بـ Firebase ---------- */
+async function realBackend(){
+  const base='https://www.gstatic.com/firebasejs/'+FBV+'/';
+  const [A,Au,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  const app=A.initializeApp(firebaseConfig),auth=Au.getAuth(app),db=F.getFirestore(app);
+  await auth.authStateReady();
+  if(!auth.currentUser)await Au.signInAnonymously(auth);
+  const uid=auth.currentUser.uid,rref=id=>F.doc(db,'rooms',id),pack=d=>d.exists()?{id:d.id,...d.data()}:null;
+  return{uid,
+    async createRoom(title,max,name){const r=F.doc(F.collection(db,'rooms'));await F.setDoc(r,{createdBy:uid,members:[uid],blocked:[],names:{[uid]:name},maxMembers:max,title,createdAt:F.serverTimestamp()});return r.id},
+    async getRoom(id){return pack(await F.getDoc(rref(id)))},
+    async joinRoom(id,name){await F.updateDoc(rref(id),{members:F.arrayUnion(uid),['names.'+uid]:name})},
+    async leaveRoom(id){await F.updateDoc(rref(id),{members:F.arrayRemove(uid)})},
+    async kick(id,t){await F.updateDoc(rref(id),{members:F.arrayRemove(t),blocked:F.arrayUnion(t)})},
+    watchRooms(cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms'),F.where('members','array-contains',uid)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),er)},
+    watchRoom(id,cb,er){return F.onSnapshot(rref(id),d=>cb(pack(d)),er)},
+    watchMessages(id,cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms',id,'messages'),F.orderBy('ts','desc'),F.limit(100)),s=>cb(s.docs.map(d=>{const x=d.data();return{id:d.id,uid:x.uid,name:x.name,b:(x.b||[]).map(r=>[r.f,r.t]),ts:x.ts?x.ts.toMillis():Date.now()}}).reverse()),er)},
+    async send(id,name,b){await F.addDoc(F.collection(db,'rooms',id,'messages'),{uid,name,b:b.map(r=>({f:r[0],t:r[1]})),v:2,ts:F.serverTimestamp()})},
+    async delMsg(id,mid){await F.deleteDoc(F.doc(db,'rooms',id,'messages',mid))},
+    async report(id,mid,reason){await F.addDoc(F.collection(db,'reports'),{reporter:uid,roomId:id,msgId:mid,reason,ts:F.serverTimestamp()})}
+  };
+}
+
+/* ---------- الواجهة ---------- */
+let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null};
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==be.uid).map(x=>x[1]).join('، ');return o||'غرفة'}
+function fmtTime(ts){try{return new Date(ts).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function openedSet(){try{return new Set(JSON.parse(localStorage.getItem('rs_open_'+st.id))||[])}catch(e){return new Set()}}
+function markOpened(mid){const s=openedSet();s.add(mid);try{localStorage.setItem('rs_open_'+st.id,JSON.stringify([...s].slice(-300)))}catch(e){}}
+function cleanupRoom(){st.unsubs.forEach(u=>{try{u()}catch(e){}});st.unsubs=[];st.shown.clear();st.id=null;st.room=null;$('feed').querySelectorAll('.bub').forEach(x=>x.remove())}
+
+function renderHome(rooms){
+  const box=$('roomList');box.innerHTML='';
+  if(!rooms.length){box.innerHTML='<div class="empty">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>';return}
+  const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:8px';
+  rooms.forEach(r=>{
+    const it=document.createElement('div');it.className='room-item';
+    const l=document.createElement('div');const t=document.createElement('div');t.className='t';t.textContent=roomTitle(r);
+    const s=document.createElement('div');s.className='s';s.textContent='👥 '+r.members.length+' / '+r.maxMembers;l.append(t,s);
+    const b=document.createElement('button');b.className='btn-secondary sm';b.textContent='فتح';b.onclick=()=>{location.hash='r='+r.id};
+    it.append(l,b);w.appendChild(it);
+  });
+  box.appendChild(w);
+}
+function goHome(){
+  cleanupRoom();show('v-home');$('myName').value=myName();
+  if(st.homeUnsub)st.homeUnsub();
+  st.homeUnsub=be.watchRooms(renderHome,fail);
+}
+async function enterRoom(id){
+  cleanupRoom();
+  let room;try{room=await be.getRoom(id)}catch(e){fail(e);return goHomeSoon()}
+  if(!room){toast('الغرفة غير موجودة');return goHomeSoon()}
+  if(room.members.includes(be.uid))return openRoom(room);
+  if((room.blocked||[]).includes(be.uid)){toast('لا يمكنك الانضمام إلى هذه الغرفة');return goHomeSoon()}
+  if(room.members.length>=room.maxMembers){toast('الغرفة ممتلئة');return goHomeSoon()}
+  $('joinTitle').textContent='دعوة إلى: '+roomTitle(room);$('joinName').value=myName();show('v-join');
+  $('joinBtn').onclick=async()=>{const n=$('joinName').value.trim()||'شخص مجهول';setMyName($('joinName').value);
+    try{await be.joinRoom(id,n);enterRoom(id)}catch(e){fail(e)}};
+}
+function goHomeSoon(){history.replaceState(null,'',location.pathname);goHome()}
+$('joinBack').onclick=goHomeSoon;
+function openRoom(room){
+  st.id=room.id;st.room=room;show('v-room');applyRoom(room);
+  st.unsubs.push(be.watchRoom(room.id,r=>{
+    if(!r||!r.members.includes(be.uid)){toast('لم تعد عضواً في هذه الغرفة');goHomeSoon();return}
+    st.room=r;applyRoom(r);
+  },fail));
+  st.unsubs.push(be.watchMessages(room.id,renderMessages,fail));
+}
+function applyRoom(r){$('roomTitle').textContent=roomTitle(r)+' ';$('roomCount').textContent='('+r.members.length+'/'+r.maxMembers+')'}
+
+function renderMessages(list){
+  const feed=$('feed'),near=feed.scrollHeight-feed.scrollTop-feed.clientHeight<140,ids=new Set(list.map(m=>m.id));
+  st.shown.forEach((el,id)=>{if(!ids.has(id)){el.remove();st.shown.delete(id)}});
+  let added=false,mine=false;
+  list.forEach(m=>{if(st.shown.has(m.id))return;const el=buildBubble(m);feed.appendChild(el);st.shown.set(m.id,el);added=true;if(m.uid===be.uid)mine=true});
+  if(added&&(near||mine))feed.scrollTop=feed.scrollHeight;
+  $('feedEmpty').style.display=list.length?'none':'';
+}
+function buildBubble(m){
+  const mine=m.uid===be.uid,el=document.createElement('div'),body=document.createElement('div');
+  el.className='bub '+(mine?'mine':'theirs');
+  const who=document.createElement('div');who.className='who';who.textContent=(mine?'أنت':m.name||'شخص مجهول')+' • '+fmtTime(m.ts);
+  el.append(who,body);
+  const tools=document.createElement('div');tools.className='tools';
+  const isOwner=st.room&&st.room.createdBy===be.uid;
+  if(mine||isOwner){const d=document.createElement('button');d.textContent='🗑 حذف';d.onclick=()=>{if(d.dataset.s){be.delMsg(st.id,m.id).catch(fail)}else{d.dataset.s=1;d.textContent='تأكيد؟';setTimeout(()=>{d.dataset.s='';d.textContent='🗑 حذف'},2500)}};tools.appendChild(d)}
+  if(!mine){const r=document.createElement('button');r.textContent='⚑ إبلاغ';r.onclick=()=>{if(r.dataset.s){be.report(st.id,m.id,'abuse').then(()=>toast('تم الإبلاغ')).catch(fail);r.dataset.s=''}else{r.dataset.s=1;r.textContent='تأكيد الإبلاغ؟';setTimeout(()=>{r.dataset.s='';r.textContent='⚑ إبلاغ'},2500)}};tools.appendChild(r)}
+  if(mine||openedSet().has(m.id))showContent(el,body,m);else showSealed(el,body,m);
+  el.appendChild(tools);return el;
+}
+function showContent(el,body,m){el.classList.remove('sealed');body.innerHTML='';body.className='txt';renderRuns(body,m.b)}
+function showSealed(el,body,m){
+  el.classList.add('sealed');body.className='';body.innerHTML='';
+  const t=document.createElement('div');t.textContent='🔏 رسالة مختومة';
+  const seal=document.createElement('div');seal.className='wax-seal-btn';seal.style.cssText='width:64px;height:64px;font-size:26px;margin:8px auto';seal.textContent='👑';
+  const bar=document.createElement('div');bar.className='progress-track';const fill=document.createElement('div');fill.className='progress-fill';bar.appendChild(fill);
+  const hint=document.createElement('div');hint.style.cssText='font-size:12px;opacity:.8';hint.textContent='اضغط على الختم '+Math.round(HOLD_MS/1000)+' ثوانٍ، أو استخدم المقص';
+  const sc=document.createElement('button');sc.className='chip';sc.style.marginTop='6px';sc.textContent='✂️ مقص';
+  body.append(t,seal,bar,hint,sc);
+  let timer=null,t0=0;
+  const open=()=>{markOpened(m.id);seal.classList.add('cut');setTimeout(()=>showContent(el,body,m),450)};
+  seal.style.touchAction='none';
+  seal.addEventListener('pointerdown',e=>{e.preventDefault();if(timer)return;t0=Date.now();seal.classList.add('breaking');
+    timer=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/HOLD_MS);fill.style.width=p*100+'%';if(p>=1){clearInterval(timer);timer=null;seal.classList.remove('breaking');open()}},40)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>seal.addEventListener(ev,()=>{if(timer){clearInterval(timer);timer=null;seal.classList.remove('breaking');fill.style.width='0'}}));
+  seal.addEventListener('contextmenu',e=>e.preventDefault());
+  sc.onclick=()=>{if(timer){clearInterval(timer);timer=null}open()};
+}
+
+$('sendBtn').onclick=()=>{
+  const b=serializeEditor();if(!b.length){toast('اكتب رسالتك أولاً');return}
+  if(b.map(x=>x[1]).join('').length>2000){toast('الرسالة طويلة جداً');return}
+  if(Date.now()-st.lastSend<2000){toast('انتظر لحظة بين الرسائل');return}
+  st.lastSend=Date.now();
+  be.send(st.id,myName()||'شخص مجهول',b).catch(fail);
+  ed.innerHTML='';updatePh();
+};
+$('backBtn').onclick=()=>{history.replaceState(null,'',location.pathname);goHome()};
+function inviteLink(){return location.origin+location.pathname+'#r='+st.id}
+$('inviteBtn').onclick=()=>{const l=inviteLink();if(navigator.share)navigator.share({title:'دعوة إلى محادثة مختومة',text:'انضم إلى محادثتي',url:l}).catch(()=>copy(l,'تم نسخ رابط الدعوة'));else copy(l,'تم نسخ رابط الدعوة')};
+$('membersBtn').onclick=()=>{
+  const r=st.room,box=$('memberList');box.innerHTML='';
+  r.members.forEach(u=>{
+    const row=document.createElement('div');row.className='room-item';row.style.marginBottom='6px';
+    const nm=document.createElement('div');nm.className='t';nm.textContent=(r.names&&r.names[u])||'شخص مجهول';if(u===be.uid)nm.textContent+=' (أنت)';if(u===r.createdBy)nm.textContent+=' 👑';
+    row.appendChild(nm);
+    if(r.createdBy===be.uid&&u!==be.uid){const k=document.createElement('button');k.className='btn-secondary sm';k.textContent='إخراج وحظر';k.onclick=()=>{if(k.dataset.s){be.kick(st.id,u).then(()=>toast('تم الإخراج')).catch(fail)}else{k.dataset.s=1;k.textContent='تأكيد؟'}};row.appendChild(k)}
+    box.appendChild(row);
+  });
+  $('sheet').classList.add('on');
+};
+$('sheetClose').onclick=()=>$('sheet').classList.remove('on');
+$('leaveBtn').onclick=()=>{const b=$('leaveBtn');if(!b.dataset.s){b.dataset.s=1;b.textContent='تأكيد المغادرة؟';return}
+  b.dataset.s='';b.textContent='🚪 مغادرة الغرفة';$('sheet').classList.remove('on');
+  be.leaveRoom(st.id).then(goHomeSoon).catch(fail)};
+$('myName').addEventListener('change',()=>setMyName($('myName').value));
+$('createBtn').onclick=async()=>{
+  const n=$('myName').value.trim()||'شخص مجهول';setMyName($('myName').value);
+  try{const id=await be.createRoom($('newTitle').value.trim(),parseInt($('maxSel').value,10),n);$('newTitle').value='';location.hash='r='+id}catch(e){fail(e)}
+};
+function route(){
+  if(!be)return;
+  const m=location.hash.match(/^#r=([A-Za-z0-9_-]{6,40})$/);
+  if(m)enterRoom(m[1]);else goHome();
+}
+window.addEventListener('hashchange',route);
+(async()=>{
+  try{be=window.__MOCK__||await realBackend()}
+  catch(e){console.error(e);$('loadMsg').textContent='تعذر الاتصال: '+String((e&&e.code)||'')+' '+String((e&&e.message)||e).slice(0,120);return}
+  route();
+})();
+</script>
+</body>
+</html>
