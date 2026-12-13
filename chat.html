@@ -6,6 +6,975 @@
 <title>المحادثة المختومة — الرسائل الملكية</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#24160e">
+<script>
+/* i18n.js — ترجمة الواجهة: ar (الأصل) + en fr es tr */
+(function(){
+var LANGS={ar:['العربية','rtl'],en:['English','ltr'],fr:['Français','ltr'],es:['Español','ltr'],tr:['Türkçe','ltr']};
+var KEY='royal_scroll_lang',L=null;
+try{L=localStorage.getItem(KEY)}catch(e){}
+if(!LANGS[L]){var b=String(navigator.language||'en').slice(0,2).toLowerCase();L=LANGS[b]?b:'en'}
+var H=document.documentElement;H.lang=L;H.dir=LANGS[L][1];
+var IDX={en:0,fr:1,es:2,tr:3};
+var TABLE={
+"👑 ملكي": [
+"👑 Royal",
+"👑 Royal",
+"👑 Real",
+"👑 Kraliyet"
+],
+"🪶 شعري": [
+"🪶 Poetic",
+"🪶 Poétique",
+"🪶 Poético",
+"🪶 Şiirsel"
+],
+"📋 رسمي": [
+"📋 Formal",
+"📋 Formel",
+"📋 Formal",
+"📋 Resmî"
+],
+"💞 رومانسي": [
+"💞 Romantic",
+"💞 Romantique",
+"💞 Romántico",
+"💞 Romantik"
+],
+"تعذر الحفظ في المتصفح": [
+"Could not save in the browser",
+"Impossible d’enregistrer dans le navigateur",
+"No se pudo guardar en el navegador",
+"Tarayıcıya kaydedilemedi"
+],
+"تم النسخ": [
+"Copied",
+"Copié",
+"Copiado",
+"Kopyalandı"
+],
+"انسخ يدوياً": [
+"Copy it manually",
+"Copie-le manuellement",
+"Cópialo manualmente",
+"Elle kopyala"
+],
+"الإعلانات قريباً، شكراً لدعمك 👑": [
+"Ads are coming soon, thanks for your support 👑",
+"Les pubs arrivent bientôt, merci de ton soutien 👑",
+"Los anuncios llegarán pronto, ¡gracias por tu apoyo! 👑",
+"Reklamlar yakında, desteğin için teşekkürler 👑"
+],
+"اكتب رسالتك أولاً": [
+"Write your message first",
+"Écris d’abord ton message",
+"Escribe tu mensaje primero",
+"Önce mesajını yaz"
+],
+"الرسالة طويلة جداً، اختصرها قليلاً": [
+"The message is too long, please shorten it",
+"Le message est trop long, raccourcis-le un peu",
+"El mensaje es demasiado largo, acórtalo un poco",
+"Mesaj çok uzun, biraz kısalt"
+],
+"تم نسخ الرابط": [
+"Link copied",
+"Lien copié",
+"Enlace copiado",
+"Bağlantı kopyalandı"
+],
+"رسالة ملكية مختومة": [
+"A sealed royal letter",
+"Une lettre royale scellée",
+"Una carta real sellada",
+"Mühürlü bir kraliyet mektubu"
+],
+"وصلتك رسالة مختومة، اكسر الختم لقراءتها": [
+"You received a sealed letter. Break the seal to read it",
+"Tu as reçu une lettre scellée. Brise le sceau pour la lire",
+"Recibiste una carta sellada. Rompe el sello para leerla",
+"Mühürlü bir mektup aldın. Okumak için mührü kır"
+],
+"الرابط غير صالح أو ناقص": [
+"The link is invalid or incomplete",
+"Le lien est invalide ou incomplet",
+"El enlace no es válido o está incompleto",
+"Bağlantı geçersiz veya eksik"
+],
+"إلى:": [
+"To:",
+"À :",
+"Para:",
+"Kime:"
+],
+"رسالة إليك": [
+"A letter for you",
+"Une lettre pour toi",
+"Una carta para ti",
+"Sana bir mektup"
+],
+"من:": [
+"From:",
+"De :",
+"De:",
+"Kimden:"
+],
+"شخص مجهول": [
+"Anonymous",
+"Anonyme",
+"Anónimo",
+"Anonim"
+],
+"— إلى:": [
+"— To:",
+"— À :",
+"— Para:",
+"— Kime:"
+],
+"انكسر الختم، وانتقلت الرسالة إلى «قرأت» 📖": [
+"Seal broken. The letter moved to “Read” 📖",
+"Sceau brisé. La lettre est passée dans « Lues » 📖",
+"Sello roto. La carta pasó a «Leídas» 📖",
+"Mühür kırıldı. Mektup «Okunanlar»a taşındı 📖"
+],
+"✋<br>باقي": [
+"✋<br>Left:",
+"✋<br>Reste :",
+"✋<br>Quedan:",
+"✋<br>Kalan:"
+],
+"ثانية": [
+"s",
+"s",
+"s",
+"sn"
+],
+"✋<br>اضغط على الختم 10 ثوانٍ": [
+"✋<br>Hold the seal for 10 seconds",
+"✋<br>Appuie sur le sceau 10 secondes",
+"✋<br>Mantén pulsado el sello 10 segundos",
+"✋<br>Mührü 10 saniye basılı tut"
+],
+"اضغط مطولاً على الختم نفسه": [
+"Press and hold the seal itself",
+"Appuie longuement sur le sceau lui-même",
+"Mantén pulsado el propio sello",
+"Mührün kendisine uzun bas"
+],
+"اكتب ردك، ثم أرسل رابطه إلى": [
+"Write your reply, then send its link to",
+"Écris ta réponse, puis envoie son lien à",
+"Escribe tu respuesta y envía su enlace a",
+"Yanıtını yaz, sonra bağlantısını şu kişiye gönder:"
+],
+"اكتب ردك ثم أرسل رابطه للمرسل": [
+"Write your reply, then send its link to the sender",
+"Écris ta réponse, puis envoie son lien à l’expéditeur",
+"Escribe tu respuesta y envía su enlace al remitente",
+"Yanıtını yaz, sonra bağlantısını gönderene ilet"
+],
+"📍 أزل من دليل الوعود": [
+"📍 Remove from promises",
+"📍 Retirer des promesses",
+"📍 Quitar de las promesas",
+"📍 Sözlerden kaldır"
+],
+"📌 احفظ في دليل الوعود": [
+"📌 Save to promises",
+"📌 Enregistrer dans les promesses",
+"📌 Guardar en promesas",
+"📌 Sözlere kaydet"
+],
+"لا رسائل مختومة بانتظارك.": [
+"No sealed letters waiting for you.",
+"Aucune lettre scellée ne t’attend.",
+"No hay cartas selladas esperándote.",
+"Seni bekleyen mühürlü mektup yok."
+],
+"لا رسائل مقروءة بعد.": [
+"No read letters yet.",
+"Aucune lettre lue pour l’instant.",
+"Aún no hay cartas leídas.",
+"Henüz okunmuş mektup yok."
+],
+"لم تثبّت أي وعد بعد. اضغط 📌 على رسالة تعدّها وعداً.": [
+"You haven’t pinned any promise yet. Tap 📌 on a letter you consider a promise.",
+"Tu n’as encore épinglé aucune promesse. Appuie sur 📌 sur une lettre que tu considères comme une promesse.",
+"Aún no fijaste ninguna promesa. Toca 📌 en una carta que consideres una promesa.",
+"Henüz hiç söz sabitlemedin. Söz saydığın bir mektupta 📌’ye dokun."
+],
+"✒️ مُرسلة": [
+"✒️ Sent",
+"✒️ Envoyée",
+"✒️ Enviada",
+"✒️ Gönderildi"
+],
+"🔏 مختومة من": [
+"🔏 Sealed, from",
+"🔏 Scellée, de",
+"🔏 Sellada, de",
+"🔏 Mühürlü, gönderen:"
+],
+"📜 من": [
+"📜 From",
+"📜 De",
+"📜 De",
+"📜 Gönderen:"
+],
+"رسالة مختومة. اضغط «كسر الختم» لقراءتها.": [
+"Sealed letter. Tap “Break seal” to read it.",
+"Lettre scellée. Appuie sur « Briser le sceau » pour la lire.",
+"Carta sellada. Toca «Romper el sello» para leerla.",
+"Mühürlü mektup. Okumak için «Mührü kır»a dokun."
+],
+"🗑️ حذف": [
+"🗑️ Delete",
+"🗑️ Supprimer",
+"🗑️ Eliminar",
+"🗑️ Sil"
+],
+"تأكيد الحذف؟": [
+"Confirm delete?",
+"Confirmer la suppression ?",
+"¿Confirmar eliminación?",
+"Silmeyi onayla?"
+],
+"🔏 كسر الختم": [
+"🔏 Break seal",
+"🔏 Briser le sceau",
+"🔏 Romper el sello",
+"🔏 Mührü kır"
+],
+"👁️ فتح": [
+"👁️ Open",
+"👁️ Ouvrir",
+"👁️ Abrir",
+"👁️ Aç"
+],
+"📋 نسخ الرابط": [
+"📋 Copy link",
+"📋 Copier le lien",
+"📋 Copiar enlace",
+"📋 Bağlantıyı kopyala"
+],
+"📍 إزالة": [
+"📍 Remove",
+"📍 Retirer",
+"📍 Quitar",
+"📍 Kaldır"
+],
+"📌 وعد": [
+"📌 Promise",
+"📌 Promesse",
+"📌 Promesa",
+"📌 Söz"
+],
+"اكسر الختم أولاً": [
+"Break the seal first",
+"Brise d’abord le sceau",
+"Rompe el sello primero",
+"Önce mührü kır"
+],
+"حُفظت في دليل الوعود 📌": [
+"Saved to promises 📌",
+"Enregistré dans les promesses 📌",
+"Guardado en promesas 📌",
+"Sözlere kaydedildi 📌"
+],
+"أُزيلت من دليل الوعود": [
+"Removed from promises",
+"Retiré des promesses",
+"Quitado de las promesas",
+"Sözlerden kaldırıldı"
+],
+"تم نسخ كود الحفظ": [
+"Backup code copied",
+"Code de sauvegarde copié",
+"Código de respaldo copiado",
+"Yedek kodu kopyalandı"
+],
+"الصق الكود أولاً": [
+"Paste the code first",
+"Colle d’abord le code",
+"Pega el código primero",
+"Önce kodu yapıştır"
+],
+"تم استرجاع": [
+"Restored",
+"Restauré",
+"Recuperados",
+"Geri yüklendi"
+],
+"رسالة": [
+"letter(s)",
+"lettre(s)",
+"carta(s)",
+"mektup"
+],
+"الكود غير صالح": [
+"Invalid code",
+"Code invalide",
+"Código no válido",
+"Geçersiz kod"
+],
+"الوضع المظلم مفعّل 🌙": [
+"Dark mode on 🌙",
+"Mode sombre activé 🌙",
+"Modo oscuro activado 🌙",
+"Karanlık mod açık 🌙"
+],
+"عاد الوضع الملكي ☀️": [
+"Royal mode is back ☀️",
+"Retour au mode royal ☀️",
+"Vuelve el modo real ☀️",
+"Kraliyet moduna dönüldü ☀️"
+],
+"Royal Scroll Messenger — الرسائل الملكية المختومة": [
+"Royal Scroll Messenger — Sealed Royal Letters",
+"Royal Scroll Messenger — Lettres royales scellées",
+"Royal Scroll Messenger — Cartas reales selladas",
+"Royal Scroll Messenger — Mühürlü Kraliyet Mektupları"
+],
+"الرسائل الملكية": [
+"Royal Letters",
+"Lettres royales",
+"Cartas reales",
+"Kraliyet Mektupları"
+],
+"✒️ كتابة رسالة": [
+"✒️ Write",
+"✒️ Écrire",
+"✒️ Escribir",
+"✒️ Yaz"
+],
+"🔏 مختومة": [
+"🔏 Sealed",
+"🔏 Scellées",
+"🔏 Selladas",
+"🔏 Mühürlü"
+],
+"📖 قرأت": [
+"📖 Read",
+"📖 Lues",
+"📖 Leídas",
+"📖 Okunanlar"
+],
+"📌 وعود": [
+"📌 Promises",
+"📌 Promesses",
+"📌 Promesas",
+"📌 Sözler"
+],
+"⚡ غرفي": [
+"⚡ My rooms",
+"⚡ Mes salons",
+"⚡ Mis salas",
+"⚡ Odalarım"
+],
+"🎁 الأوراق والمقصات": [
+"🎁 Papers & scissors",
+"🎁 Papiers et ciseaux",
+"🎁 Papeles y tijeras",
+"🎁 Kağıt ve makas"
+],
+"❤️🔥 شاهد إعلان لدعمنا": [
+"❤️‍🔥 Watch an ad to support us",
+"❤️‍🔥 Regarde une pub pour nous soutenir",
+"❤️‍🔥 Mira un anuncio para apoyarnos",
+"❤️‍🔥 Bizi desteklemek için reklam izle"
+],
+"الطابع:": [
+"Style:",
+"Style :",
+"Estilo:",
+"Stil:"
+],
+"🌙 مظلم": [
+"🌙 Dark",
+"🌙 Sombre",
+"🌙 Oscuro",
+"🌙 Karanlık"
+],
+"الخط:": [
+"Font:",
+"Police :",
+"Fuente:",
+"Yazı tipi:"
+],
+"إعلان": [
+"Ad",
+"Pub",
+"Anuncio",
+"Reklam"
+],
+"مساحة إعلانية": [
+"Ad space",
+"Espace publicitaire",
+"Espacio publicitario",
+"Reklam alanı"
+],
+"🔏 اختم الرسالة وأنشئ الرابط": [
+"🔏 Seal the letter & create link",
+"🔏 Sceller la lettre et créer le lien",
+"🔏 Sellar la carta y crear enlace",
+"🔏 Mektubu mühürle ve bağlantı oluştur"
+],
+"📤 مشاركة": [
+"📤 Share",
+"📤 Partager",
+"📤 Compartir",
+"📤 Paylaş"
+],
+"✒️ رسالة جديدة": [
+"✒️ New letter",
+"✒️ Nouvelle lettre",
+"✒️ Nueva carta",
+"✒️ Yeni mektup"
+],
+"رسالة ملكية مختومة بالشمع. اكسر الختم لقراءتها.": [
+"A royal letter sealed with wax. Break the seal to read it.",
+"Une lettre royale scellée à la cire. Brise le sceau pour la lire.",
+"Una carta real sellada con cera. Rompe el sello para leerla.",
+"Balmumuyla mühürlenmiş kraliyet mektubu. Okumak için mührü kır."
+],
+"اضغط على الختم 10 ثوانٍ": [
+"Hold the seal for 10 seconds",
+"Appuie sur le sceau 10 secondes",
+"Mantén pulsado el sello 10 segundos",
+"Mührü 10 saniye basılı tut"
+],
+"استخدم المقص": [
+"Use the scissors",
+"Utiliser les ciseaux",
+"Usar las tijeras",
+"Makası kullan"
+],
+"↩️ رد على الرسالة": [
+"↩️ Reply",
+"↩️ Répondre",
+"↩️ Responder",
+"↩️ Yanıtla"
+],
+"📜 أغلق الرسالة": [
+"📜 Close letter",
+"📜 Fermer la lettre",
+"📜 Cerrar la carta",
+"📜 Mektubu kapat"
+],
+"الرسالة مغلقة ومختومة 📜": [
+"The letter is closed and sealed 📜",
+"La lettre est fermée et scellée 📜",
+"La carta está cerrada y sellada 📜",
+"Mektup kapalı ve mühürlü 📜"
+],
+"افتح الرسالة مجدداً": [
+"Open the letter again",
+"Rouvrir la lettre",
+"Abrir la carta de nuevo",
+"Mektubu yeniden aç"
+],
+"✒️ اكتب رسالتك الخاصة": [
+"✒️ Write your own letter",
+"✒️ Écris ta propre lettre",
+"✒️ Escribe tu propia carta",
+"✒️ Kendi mektubunu yaz"
+],
+"رسائل وصلتك ولم تكسر ختمها بعد. إذا كسرت ختم رسالة انتقلت إلى «قرأت». ولا يعرف الموقع برسالة فردية قبل أن تفتح رابطها، فللمراسلة الدائمة أنشئ غرفة من «غرفي».": [
+"Letters that reached you and whose seal you haven’t broken yet. When you break a seal, the letter moves to “Read”. The site can’t know about a one-to-one letter until you open its link, so for ongoing messaging create a room from “My rooms”.",
+"Lettres reçues dont tu n’as pas encore brisé le sceau. Quand tu brises un sceau, la lettre passe dans « Lues ». Le site ne connaît pas une lettre individuelle avant que tu ouvres son lien ; pour une correspondance continue, crée un salon depuis « Mes salons ».",
+"Cartas que te llegaron y cuyo sello aún no rompiste. Al romper un sello, la carta pasa a «Leídas». El sitio no conoce una carta individual hasta que abres su enlace; para una conversación continua, crea una sala desde «Mis salas».",
+"Sana ulaşan ve mührünü henüz kırmadığın mektuplar. Bir mührü kırınca mektup «Okunanlar»a geçer. Site, bire bir bir mektubu bağlantısını açmadan bilemez; sürekli yazışmak için «Odalarım»dan bir oda oluştur."
+],
+"الرسائل التي كسرت ختمها، ورسائلك المُرسلة. محفوظة في متصفحك ولا تختفي عند إغلاقه.": [
+"Letters whose seal you broke, and the letters you sent. Saved in your browser and not lost when you close it.",
+"Les lettres dont tu as brisé le sceau et celles que tu as envoyées. Enregistrées dans ton navigateur, elles ne disparaissent pas à sa fermeture.",
+"Las cartas cuyo sello rompiste y las que enviaste. Se guardan en tu navegador y no desaparecen al cerrarlo.",
+"Mührünü kırdığın ve gönderdiğin mektuplar. Tarayıcında saklanır, kapatınca kaybolmaz."
+],
+"💾 كود الحفظ": [
+"💾 Backup code",
+"💾 Code de sauvegarde",
+"💾 Código de respaldo",
+"💾 Yedek kodu"
+],
+"انسخ الكود واحتفظ به في ملاحظاتك، ثم الصقه أدناه في أي جهاز لاسترجاع رسائلك.": [
+"Copy the code and keep it in your notes, then paste it below on any device to restore your letters.",
+"Copie le code et garde-le dans tes notes, puis colle-le ci-dessous sur n’importe quel appareil pour restaurer tes lettres.",
+"Copia el código y guárdalo en tus notas; luego pégalo abajo en cualquier dispositivo para recuperar tus cartas.",
+"Kodu kopyalayıp notlarında sakla, sonra mektuplarını geri yüklemek için herhangi bir cihazda aşağıya yapıştır."
+],
+"📋 نسخ الكود": [
+"📋 Copy code",
+"📋 Copier le code",
+"📋 Copiar código",
+"📋 Kodu kopyala"
+],
+"📥 استرجع الرسائل": [
+"📥 Restore letters",
+"📥 Restaurer les lettres",
+"📥 Recuperar cartas",
+"📥 Mektupları geri yükle"
+],
+"📌 دليل الوعود": [
+"📌 Promises guide",
+"📌 Guide des promesses",
+"📌 Guía de promesas",
+"📌 Söz rehberi"
+],
+"هنا ما قررت أنت أنه وعد. اضغط 📌 تحت أي رسالة لتضعها هنا، وأزلها متى شئت. وليس لهذا الدليل قيمة قانونية.": [
+"Here is what you decided is a promise. Tap 📌 under any letter to put it here, and remove it whenever you like. This guide has no legal value.",
+"Voici ce que tu as décidé d’appeler une promesse. Appuie sur 📌 sous une lettre pour la placer ici, et retire-la quand tu veux. Ce guide n’a aucune valeur juridique.",
+"Aquí está lo que decidiste que es una promesa. Toca 📌 bajo cualquier carta para ponerla aquí y quítala cuando quieras. Esta guía no tiene valor legal.",
+"Burada senin söz saydıkların var. Herhangi bir mektubun altındaki 📌’ye dokunarak buraya ekle, istediğin zaman kaldır. Bu rehberin hukuki bir değeri yoktur."
+],
+"ادعم الموقع بمشاهدة إعلان لتحصل على مكافآت (قريباً).": [
+"Support the site by watching an ad to earn rewards (coming soon).",
+"Soutiens le site en regardant une pub pour gagner des récompenses (bientôt).",
+"Apoya el sitio viendo un anuncio para ganar recompensas (próximamente).",
+"Reklam izleyerek siteyi destekle ve ödül kazan (yakında)."
+],
+"📜 +10 أوراق": [
+"📜 +10 papers",
+"📜 +10 papiers",
+"📜 +10 papeles",
+"📜 +10 kağıt"
+],
+"شاهد إعلان": [
+"Watch an ad",
+"Regarder une pub",
+"Ver un anuncio",
+"Reklam izle"
+],
+"✂️ +2 مقص": [
+"✂️ +2 scissors",
+"✂️ +2 paires de ciseaux",
+"✂️ +2 tijeras",
+"✂️ +2 makas"
+],
+"👑 داعم ملكي": [
+"👑 Royal supporter",
+"👑 Soutien royal",
+"👑 Mecenas real",
+"👑 Kraliyet destekçisi"
+],
+"رصيد الأوراق": [
+"Papers balance",
+"Solde de papiers",
+"Saldo de papeles",
+"Kağıt bakiyesi"
+],
+"رصيد المقصات": [
+"Scissors balance",
+"Solde de ciseaux",
+"Saldo de tijeras",
+"Makas bakiyesi"
+],
+"الوضع المظلم": [
+"Dark mode",
+"Mode sombre",
+"Modo oscuro",
+"Karanlık mod"
+],
+"من؟ (اسمك، واتركه فارغاً لتظهر: شخص مجهول)": [
+"From? (your name, or leave empty to appear as: Anonymous)",
+"De ? (ton nom, ou laisse vide pour apparaître : Anonyme)",
+"¿De? (tu nombre, o déjalo vacío para aparecer como: Anónimo)",
+"Kimden? (adın; boş bırakırsan Anonim görünür)"
+],
+"إلى من؟ (اسم المستلم)": [
+"To? (recipient’s name)",
+"À qui ? (nom du destinataire)",
+"¿Para quién? (nombre del destinatario)",
+"Kime? (alıcının adı)"
+],
+"اكتب رسالتك هنا...": [
+"Write your message here...",
+"Écris ton message ici...",
+"Escribe tu mensaje aquí...",
+"Mesajını buraya yaz..."
+],
+"الصق الكود هنا للاسترجاع": [
+"Paste the code here to restore",
+"Colle le code ici pour restaurer",
+"Pega el código aquí para recuperar",
+"Geri yüklemek için kodu buraya yapıştır"
+],
+"لا تملك الصلاحية: راجع قواعد الأمان في Firebase": [
+"No permission: check the security rules in Firebase",
+"Pas d’autorisation : vérifie les règles de sécurité dans Firebase",
+"Sin permiso: revisa las reglas de seguridad en Firebase",
+"İzin yok: Firebase’deki güvenlik kurallarını kontrol et"
+],
+"تعذر الدخول المجهول: تأكد من تفعيله ومن النطاق المصرّح": [
+"Anonymous sign-in failed: make sure it is enabled and the domain is authorized",
+"Connexion anonyme impossible : vérifie qu’elle est activée et que le domaine est autorisé",
+"No se pudo entrar de forma anónima: comprueba que esté activado y que el dominio esté autorizado",
+"Anonim giriş başarısız: etkin olduğundan ve alan adının yetkili olduğundan emin ol"
+],
+"خطأ:": [
+"Error:",
+"Erreur :",
+"Error:",
+"Hata:"
+],
+"،": [
+",",
+",",
+",",
+","
+],
+"غرفة": [
+"Room",
+"Salon",
+"Sala",
+"Oda"
+],
+"<div class=\"empty\">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>": [
+"<div class=\"empty\">No rooms yet. Create a room and send its link.</div>",
+"<div class=\"empty\">Aucun salon pour l’instant. Crée un salon et envoie son lien.</div>",
+"<div class=\"empty\">Aún no hay salas. Crea una sala y envía su enlace.</div>",
+"<div class=\"empty\">Henüz oda yok. Bir oda oluştur ve bağlantısını gönder.</div>"
+],
+"فتح": [
+"Open",
+"Ouvrir",
+"Abrir",
+"Aç"
+],
+"الغرفة غير موجودة": [
+"Room not found",
+"Salon introuvable",
+"Sala no encontrada",
+"Oda bulunamadı"
+],
+"لا يمكنك الانضمام إلى هذه الغرفة": [
+"You can’t join this room",
+"Tu ne peux pas rejoindre ce salon",
+"No puedes unirte a esta sala",
+"Bu odaya katılamazsın"
+],
+"الغرفة ممتلئة": [
+"The room is full",
+"Le salon est complet",
+"La sala está llena",
+"Oda dolu"
+],
+"دعوة إلى:": [
+"Invitation to:",
+"Invitation à :",
+"Invitación a:",
+"Davet:"
+],
+"لم تعد عضواً في هذه الغرفة": [
+"You are no longer a member of this room",
+"Tu n’es plus membre de ce salon",
+"Ya no eres miembro de esta sala",
+"Artık bu odanın üyesi değilsin"
+],
+"أنت": [
+"You",
+"Toi",
+"Tú",
+"Sen"
+],
+"🗑 حذف": [
+"🗑 Delete",
+"🗑 Supprimer",
+"🗑 Eliminar",
+"🗑 Sil"
+],
+"تأكيد؟": [
+"Confirm?",
+"Confirmer ?",
+"¿Confirmar?",
+"Onayla?"
+],
+"⚑ إبلاغ": [
+"⚑ Report",
+"⚑ Signaler",
+"⚑ Denunciar",
+"⚑ Bildir"
+],
+"تم الإبلاغ": [
+"Reported",
+"Signalé",
+"Denunciado",
+"Bildirildi"
+],
+"تأكيد الإبلاغ؟": [
+"Confirm report?",
+"Confirmer le signalement ?",
+"¿Confirmar denuncia?",
+"Bildirmeyi onayla?"
+],
+"📍 إزالة الوعد": [
+"📍 Remove promise",
+"📍 Retirer la promesse",
+"📍 Quitar la promesa",
+"📍 Sözü kaldır"
+],
+"🔏 رسالة مختومة": [
+"🔏 Sealed message",
+"🔏 Message scellé",
+"🔏 Mensaje sellado",
+"🔏 Mühürlü mesaj"
+],
+"اضغط على الختم": [
+"Hold the seal for",
+"Appuie sur le sceau",
+"Mantén pulsado el sello",
+"Mührü"
+],
+"ثوانٍ، أو استخدم المقص": [
+"seconds, or use the scissors",
+"secondes, ou utilise les ciseaux",
+"segundos, o usa las tijeras",
+"saniye basılı tut veya makası kullan"
+],
+"✂️ مقص": [
+"✂️ Scissors",
+"✂️ Ciseaux",
+"✂️ Tijeras",
+"✂️ Makas"
+],
+"الرسالة طويلة جداً": [
+"The message is too long",
+"Le message est trop long",
+"El mensaje es demasiado largo",
+"Mesaj çok uzun"
+],
+"انتظر لحظة بين الرسائل": [
+"Wait a moment between messages",
+"Attends un instant entre les messages",
+"Espera un momento entre mensajes",
+"Mesajlar arasında biraz bekle"
+],
+"دعوة إلى محادثة مختومة": [
+"Invitation to a sealed chat",
+"Invitation à un chat scellé",
+"Invitación a un chat sellado",
+"Mühürlü sohbete davet"
+],
+"انضم إلى محادثتي": [
+"Join my chat",
+"Rejoins ma discussion",
+"Únete a mi chat",
+"Sohbetime katıl"
+],
+"تم نسخ رابط الدعوة": [
+"Invite link copied",
+"Lien d’invitation copié",
+"Enlace de invitación copiado",
+"Davet bağlantısı kopyalandı"
+],
+"(أنت)": [
+"(you)",
+"(toi)",
+"(tú)",
+"(sen)"
+],
+"إخراج وحظر": [
+"Remove & block",
+"Exclure et bloquer",
+"Expulsar y bloquear",
+"Çıkar ve engelle"
+],
+"تم الإخراج": [
+"Removed",
+"Exclu",
+"Expulsado",
+"Çıkarıldı"
+],
+"تأكيد المغادرة؟": [
+"Confirm leaving?",
+"Confirmer le départ ?",
+"¿Confirmar salida?",
+"Ayrılmayı onayla?"
+],
+"🚪 مغادرة الغرفة": [
+"🚪 Leave room",
+"🚪 Quitter le salon",
+"🚪 Salir de la sala",
+"🚪 Odadan ayrıl"
+],
+"تعذر الاتصال:": [
+"Connection failed:",
+"Connexion impossible :",
+"No se pudo conectar:",
+"Bağlantı kurulamadı:"
+],
+"المحادثة المختومة — الرسائل الملكية": [
+"Sealed Chat — Royal Letters",
+"Chat scellé — Lettres royales",
+"Chat sellado — Cartas reales",
+"Mühürlü Sohbet — Kraliyet Mektupları"
+],
+"المحادثة المختومة": [
+"Sealed Chat",
+"Chat scellé",
+"Chat sellado",
+"Mühürlü Sohbet"
+],
+"✒️ الرسائل": [
+"✒️ Letters",
+"✒️ Lettres",
+"✒️ Cartas",
+"✒️ Mektuplar"
+],
+"جارٍ الاتصال...": [
+"Connecting...",
+"Connexion...",
+"Conectando...",
+"Bağlanıyor..."
+],
+"👤 اسمك": [
+"👤 Your name",
+"👤 Ton nom",
+"👤 Tu nombre",
+"👤 Adın"
+],
+"🏛️ غرفك": [
+"🏛️ Your rooms",
+"🏛️ Tes salons",
+"🏛️ Tus salas",
+"🏛️ Odaların"
+],
+"➕ غرفة جديدة": [
+"➕ New room",
+"➕ Nouveau salon",
+"➕ Nueva sala",
+"➕ Yeni oda"
+],
+"عدد الأشخاص:": [
+"Number of people:",
+"Nombre de personnes :",
+"Número de personas:",
+"Kişi sayısı:"
+],
+"🔏 أنشئ الغرفة": [
+"🔏 Create room",
+"🔏 Créer le salon",
+"🔏 Crear sala",
+"🔏 Odayı oluştur"
+],
+"دعوة إلى غرفة": [
+"Invitation to a room",
+"Invitation à un salon",
+"Invitación a una sala",
+"Odaya davet"
+],
+"اكتب اسمك لتنضم إلى هذه الغرفة.": [
+"Enter your name to join this room.",
+"Écris ton nom pour rejoindre ce salon.",
+"Escribe tu nombre para unirte a esta sala.",
+"Bu odaya katılmak için adını yaz."
+],
+"انضم إلى الغرفة": [
+"Join room",
+"Rejoindre le salon",
+"Unirse a la sala",
+"Odaya katıl"
+],
+"رجوع": [
+"Back",
+"Retour",
+"Volver",
+"Geri"
+],
+"→ الغرف": [
+"← Rooms",
+"← Salons",
+"← Salas",
+"← Odalar"
+],
+"🔗 دعوة": [
+"🔗 Invite",
+"🔗 Inviter",
+"🔗 Invitar",
+"🔗 Davet"
+],
+"👥 الأعضاء": [
+"👥 Members",
+"👥 Membres",
+"👥 Miembros",
+"👥 Üyeler"
+],
+"الكل": [
+"All",
+"Tout",
+"Todo",
+"Tümü"
+],
+"لا رسائل بعد. اكتب أول رسالة مختومة.": [
+"No messages yet. Write the first sealed message.",
+"Aucun message pour l’instant. Écris le premier message scellé.",
+"Aún no hay mensajes. Escribe el primer mensaje sellado.",
+"Henüz mesaj yok. İlk mühürlü mesajı yaz."
+],
+"🔏 اختم وأرسل": [
+"🔏 Seal & send",
+"🔏 Sceller et envoyer",
+"🔏 Sellar y enviar",
+"🔏 Mühürle ve gönder"
+],
+"إغلاق": [
+"Close",
+"Fermer",
+"Cerrar",
+"Kapat"
+],
+"اسمك الذي يراه الآخرون (أو يبقى: شخص مجهول)": [
+"Your name as others see it (or stays: Anonymous)",
+"Ton nom tel que les autres le voient (ou reste : Anonyme)",
+"Tu nombre como lo ven los demás (o queda: Anónimo)",
+"Başkalarının gördüğü adın (yoksa: Anonim)"
+],
+"اسم الغرفة (اختياري)": [
+"Room name (optional)",
+"Nom du salon (facultatif)",
+"Nombre de la sala (opcional)",
+"Oda adı (isteğe bağlı)"
+],
+"اسمك": [
+"Your name",
+"Ton nom",
+"Tu nombre",
+"Adın"
+],
+"اكتب رسالتك...": [
+"Write your message...",
+"Écris ton message...",
+"Escribe tu mensaje...",
+"Mesajını yaz..."
+]
+};
+function norm(s){return String(s).replace(/\u200d/g,'')}
+function T(s){
+  if(L==='ar')return s;
+  var k=norm(s),t=k.trim(),v=TABLE[t];
+  if(!v)return s;
+  var lead=k.match(/^\s*/)[0],trail=k.match(/\s*$/)[0];
+  return lead+v[IDX[L]]+trail;
+}
+var AR=/[\u0600-\u06FF]/;
+function applyI18n(){
+  if(L==='ar')return;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+  while((n=w.nextNode()))list.push(n);
+  list.forEach(function(n){var p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')return;if(AR.test(n.nodeValue))n.nodeValue=T(n.nodeValue)});
+  document.querySelectorAll('[placeholder],[title],[data-ph]').forEach(function(el){
+    ['placeholder','title','data-ph'].forEach(function(a){var v=el.getAttribute(a);if(v&&AR.test(v))el.setAttribute(a,T(v))});
+  });
+  document.title=T(document.title);
+}
+function fillLangSelect(sel){
+  if(!sel)return;sel.innerHTML='';
+  Object.keys(LANGS).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=LANGS[k][0];if(k===L)o.selected=true;sel.appendChild(o)});
+  sel.onchange=function(){try{localStorage.setItem(KEY,sel.value)}catch(e){}location.reload()};
+}
+window.T=T;window.LANG=L;window.applyI18n=applyI18n;window.fillLangSelect=fillLangSelect;
+})();
+
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -138,6 +1107,9 @@ body.dark-theme #editor.empty:before{color:#a79a78}
 .room-item{background:rgba(244,228,193,.08);border:1px solid var(--gs);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .room-item .t{font-size:16px;color:var(--tl)}.room-item .s{font-size:12px;color:var(--muted)}
 #v-room #editor{min-height:80px}
+.bub.hide{display:none}
+html[dir=ltr] .bub.mine{align-self:flex-end}
+html[dir=ltr] .bub.theirs{align-self:flex-start}
 </style>
 </head>
 <body>
@@ -146,6 +1118,7 @@ body.dark-theme #editor.empty:before{color:#a79a78}
   <div class="brand"><span class="candle-icon">🕯️</span><span class="brand-title">المحادثة المختومة</span></div>
   <div class="stats-row">
     <a class="pill-badge" href="./" style="text-decoration:none;color:inherit">✒️ الرسائل</a>
+    <select class="lang-select" id="langSelect"></select>
     <div class="pill-badge" id="darkBtn">🌙</div>
   </div>
 </header>
@@ -191,6 +1164,12 @@ body.dark-theme #editor.empty:before{color:#a79a78}
         <button class="btn-secondary sm" id="membersBtn">👥 الأعضاء</button>
       </div>
     </div>
+    <div class="row2" id="filterBar" style="gap:6px">
+      <button class="nav-btn active" data-f="all">الكل</button>
+      <button class="nav-btn" data-f="sealed">🔏 مختومة</button>
+      <button class="nav-btn" data-f="read">📖 قرأت</button>
+      <button class="nav-btn" data-f="pin">📌 وعود</button>
+    </div>
     <div class="feed" id="feed"><div class="empty" id="feedEmpty">لا رسائل بعد. اكتب أول رسالة مختومة.</div></div>
     <div class="parchment-body" style="margin:0;border-radius:12px">
       <div class="theme-selector"><span style="font-size:13px">الخط:</span><div class="theme-chips" id="fontChips" style="flex-wrap:wrap"></div></div>
@@ -205,16 +1184,17 @@ body.dark-theme #editor.empty:before{color:#a79a78}
 
 <script type="module">
 const $=id=>document.getElementById(id);
+applyI18n();fillLangSelect($('langSelect'));
 const HOLD_MS=10000;               // مدة كسر الختم بالضغط
 const FBV='11.0.2';
 const firebaseConfig={apiKey:"AIzaSyCk-0QCUjbvugv2kO9mwP2PP0wdSZGcO5A",authDomain:"royal-scroll.firebaseapp.com",projectId:"royal-scroll",storageBucket:"royal-scroll.firebasestorage.app",messagingSenderId:"559692214027",appId:"1:559692214027:web:b875d22f31ae479eee3c0e"};
 const SITEKEY='royal_scroll_site_theme',NAMEKEY='royal_scroll_my_name';
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
-function copy(text,ok){const done=()=>toast(ok||'تم النسخ');function fb(){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('انسخ يدوياً')}t.remove()}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}
+function copy(text,ok){const done=()=>toast(ok||T('تم النسخ'));function fb(){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast(T('انسخ يدوياً'))}t.remove()}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}
 function fail(e){console.error(e);const c=(e&&e.code)||'';
-  if(c.includes('permission'))toast('لا تملك الصلاحية: راجع قواعد الأمان في Firebase');
-  else if(c.includes('auth/'))toast('تعذر الدخول المجهول: تأكد من تفعيله ومن النطاق المصرّح');
-  else toast('خطأ: '+String((e&&e.message)||e).slice(0,80))}
+  if(c.includes('permission'))toast(T('لا تملك الصلاحية: راجع قواعد الأمان في Firebase'));
+  else if(c.includes('auth/'))toast(T('تعذر الدخول المجهول: تأكد من تفعيله ومن النطاق المصرّح'));
+  else toast(T('خطأ: ')+String((e&&e.message)||e).slice(0,80))}
 
 /* ---------- المظهر ---------- */
 function siteDefault(){try{return localStorage.getItem(SITEKEY)==='dark'?'dark':'royal'}catch(e){return'royal'}}
@@ -226,10 +1206,10 @@ function setMyName(n){try{localStorage.setItem(NAMEKEY,n.trim())}catch(e){}}
 
 /* ---------- الخطوط والمحرر ---------- */
 const FONTS={
- royal:{n:'👑 ملكي',css:"'Cinzel','Amiri',serif",sz:'18px'},
- poetic:{n:'🪶 شعري',css:"'Cormorant Garamond','Aref Ruqaa',serif",sz:'21px'},
- formal:{n:'📋 رسمي',css:"'Cairo','Segoe UI',sans-serif",sz:'16px'},
- romance:{n:'💞 رومانسي',css:"'Dancing Script','Lateef',cursive",sz:'22px'}};
+ royal:{n:T('👑 ملكي'),css:"'Cinzel','Amiri',serif",sz:'18px'},
+ poetic:{n:T('🪶 شعري'),css:"'Cormorant Garamond','Aref Ruqaa',serif",sz:'21px'},
+ formal:{n:T('📋 رسمي'),css:"'Cairo','Segoe UI',sans-serif",sz:'16px'},
+ romance:{n:T('💞 رومانسي'),css:"'Dancing Script','Lateef',cursive",sz:'22px'}};
 const FKEY={royal:'cinzel',poetic:'cormorant',formal:'cairo',romance:'dancing'};
 function normFont(f){return FONTS[f]?f:'royal'}
 function keyFromCss(v){v=(v||'').toLowerCase();for(const k in FKEY){if(v.indexOf(FKEY[k])>=0)return k}return null}
@@ -278,31 +1258,32 @@ async function realBackend(){
     async kick(id,t){await F.updateDoc(rref(id),{members:F.arrayRemove(t),blocked:F.arrayUnion(t)})},
     watchRooms(cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms'),F.where('members','array-contains',uid)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),er)},
     watchRoom(id,cb,er){return F.onSnapshot(rref(id),d=>cb(pack(d)),er)},
-    watchMessages(id,cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms',id,'messages'),F.orderBy('ts','desc'),F.limit(100)),s=>cb(s.docs.map(d=>{const x=d.data();return{id:d.id,uid:x.uid,name:x.name,b:(x.b||[]).map(r=>[r.f,r.t]),ts:x.ts?x.ts.toMillis():Date.now()}}).reverse()),er)},
+    watchMessages(id,cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms',id,'messages'),F.orderBy('ts','desc'),F.limit(100)),s=>cb(s.docs.map(d=>{const x=d.data();return{id:d.id,uid:x.uid,name:x.name,b:(x.b||[]).map(r=>[r.f,r.t]),ts:x.ts?x.ts.toMillis():Date.now(),pin:!!x.pin}}).reverse()),er)},
     async send(id,name,b){await F.addDoc(F.collection(db,'rooms',id,'messages'),{uid,name,b:b.map(r=>({f:r[0],t:r[1]})),v:2,ts:F.serverTimestamp()})},
     async delMsg(id,mid){await F.deleteDoc(F.doc(db,'rooms',id,'messages',mid))},
+    async setPin(id,mid,v){await F.updateDoc(F.doc(db,'rooms',id,'messages',mid),{pin:!!v})},
     async report(id,mid,reason){await F.addDoc(F.collection(db,'reports'),{reporter:uid,roomId:id,msgId:mid,reason,ts:F.serverTimestamp()})}
   };
 }
 
 /* ---------- الواجهة ---------- */
-let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null};
+let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null,filter:'all'};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
-function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==be.uid).map(x=>x[1]).join('، ');return o||'غرفة'}
-function fmtTime(ts){try{return new Date(ts).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==be.uid).map(x=>x[1]).join(T('، '));return o||T('غرفة')}
+function fmtTime(ts){try{return new Date(ts).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
 function openedSet(){try{return new Set(JSON.parse(localStorage.getItem('rs_open_'+st.id))||[])}catch(e){return new Set()}}
 function markOpened(mid){const s=openedSet();s.add(mid);try{localStorage.setItem('rs_open_'+st.id,JSON.stringify([...s].slice(-300)))}catch(e){}}
-function cleanupRoom(){st.unsubs.forEach(u=>{try{u()}catch(e){}});st.unsubs=[];st.shown.clear();st.id=null;st.room=null;$('feed').querySelectorAll('.bub').forEach(x=>x.remove())}
+function cleanupRoom(){st.unsubs.forEach(u=>{try{u()}catch(e){}});st.unsubs=[];st.shown.clear();st.id=null;st.room=null;st.filter='all';document.querySelectorAll('#filterBar .nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.f==='all'));$('feed').querySelectorAll('.bub').forEach(x=>x.remove())}
 
 function renderHome(rooms){
   const box=$('roomList');box.innerHTML='';
-  if(!rooms.length){box.innerHTML='<div class="empty">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>';return}
+  if(!rooms.length){box.innerHTML=T('<div class="empty">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>');return}
   const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:8px';
   rooms.forEach(r=>{
     const it=document.createElement('div');it.className='room-item';
     const l=document.createElement('div');const t=document.createElement('div');t.className='t';t.textContent=roomTitle(r);
     const s=document.createElement('div');s.className='s';s.textContent='👥 '+r.members.length+' / '+r.maxMembers;l.append(t,s);
-    const b=document.createElement('button');b.className='btn-secondary sm';b.textContent='فتح';b.onclick=()=>{location.hash='r='+r.id};
+    const b=document.createElement('button');b.className='btn-secondary sm';b.textContent=T('فتح');b.onclick=()=>{location.hash='r='+r.id};
     it.append(l,b);w.appendChild(it);
   });
   box.appendChild(w);
@@ -315,12 +1296,12 @@ function goHome(){
 async function enterRoom(id){
   cleanupRoom();
   let room;try{room=await be.getRoom(id)}catch(e){fail(e);return goHomeSoon()}
-  if(!room){toast('الغرفة غير موجودة');return goHomeSoon()}
+  if(!room){toast(T('الغرفة غير موجودة'));return goHomeSoon()}
   if(room.members.includes(be.uid))return openRoom(room);
-  if((room.blocked||[]).includes(be.uid)){toast('لا يمكنك الانضمام إلى هذه الغرفة');return goHomeSoon()}
-  if(room.members.length>=room.maxMembers){toast('الغرفة ممتلئة');return goHomeSoon()}
-  $('joinTitle').textContent='دعوة إلى: '+roomTitle(room);$('joinName').value=myName();show('v-join');
-  $('joinBtn').onclick=async()=>{const n=$('joinName').value.trim()||'شخص مجهول';setMyName($('joinName').value);
+  if((room.blocked||[]).includes(be.uid)){toast(T('لا يمكنك الانضمام إلى هذه الغرفة'));return goHomeSoon()}
+  if(room.members.length>=room.maxMembers){toast(T('الغرفة ممتلئة'));return goHomeSoon()}
+  $('joinTitle').textContent=T('دعوة إلى: ')+roomTitle(room);$('joinName').value=myName();show('v-join');
+  $('joinBtn').onclick=async()=>{const n=$('joinName').value.trim()||T('شخص مجهول');setMyName($('joinName').value);
     try{await be.joinRoom(id,n);enterRoom(id)}catch(e){fail(e)}};
 }
 function goHomeSoon(){history.replaceState(null,'',location.pathname);goHome()}
@@ -328,7 +1309,7 @@ $('joinBack').onclick=goHomeSoon;
 function openRoom(room){
   st.id=room.id;st.room=room;show('v-room');applyRoom(room);
   st.unsubs.push(be.watchRoom(room.id,r=>{
-    if(!r||!r.members.includes(be.uid)){toast('لم تعد عضواً في هذه الغرفة');goHomeSoon();return}
+    if(!r||!r.members.includes(be.uid)){toast(T('لم تعد عضواً في هذه الغرفة'));goHomeSoon();return}
     st.room=r;applyRoom(r);
   },fail));
   st.unsubs.push(be.watchMessages(room.id,renderMessages,fail));
@@ -339,30 +1320,40 @@ function renderMessages(list){
   const feed=$('feed'),near=feed.scrollHeight-feed.scrollTop-feed.clientHeight<140,ids=new Set(list.map(m=>m.id));
   st.shown.forEach((el,id)=>{if(!ids.has(id)){el.remove();st.shown.delete(id)}});
   let added=false,mine=false;
-  list.forEach(m=>{if(st.shown.has(m.id))return;const el=buildBubble(m);feed.appendChild(el);st.shown.set(m.id,el);added=true;if(m.uid===be.uid)mine=true});
+  list.forEach(m=>{const ex=st.shown.get(m.id);if(ex){if(!!m.pin!==ex._pin){ex._pin=!!m.pin;ex.dataset.pin=m.pin?'1':'0';paintPin(ex)}return}const el=buildBubble(m);feed.appendChild(el);st.shown.set(m.id,el);added=true;if(m.uid===be.uid)mine=true});
+  applyFilter();
   if(added&&(near||mine))feed.scrollTop=feed.scrollHeight;
   $('feedEmpty').style.display=list.length?'none':'';
 }
 function buildBubble(m){
   const mine=m.uid===be.uid,el=document.createElement('div'),body=document.createElement('div');
   el.className='bub '+(mine?'mine':'theirs');
-  const who=document.createElement('div');who.className='who';who.textContent=(mine?'أنت':m.name||'شخص مجهول')+' • '+fmtTime(m.ts);
+  const who=document.createElement('div');who.className='who';who.textContent=(mine?T('أنت'):m.name||T('شخص مجهول'))+' • '+fmtTime(m.ts);
+  el._who=who;el._base=who.textContent;el._pin=!!m.pin;el.dataset.pin=m.pin?'1':'0';
   el.append(who,body);
   const tools=document.createElement('div');tools.className='tools';
+  if(mine){const pb=document.createElement('button');el._pinBtn=pb;pb.onclick=()=>be.setPin(st.id,m.id,!el._pin).catch(fail);tools.appendChild(pb)}
   const isOwner=st.room&&st.room.createdBy===be.uid;
-  if(mine||isOwner){const d=document.createElement('button');d.textContent='🗑 حذف';d.onclick=()=>{if(d.dataset.s){be.delMsg(st.id,m.id).catch(fail)}else{d.dataset.s=1;d.textContent='تأكيد؟';setTimeout(()=>{d.dataset.s='';d.textContent='🗑 حذف'},2500)}};tools.appendChild(d)}
-  if(!mine){const r=document.createElement('button');r.textContent='⚑ إبلاغ';r.onclick=()=>{if(r.dataset.s){be.report(st.id,m.id,'abuse').then(()=>toast('تم الإبلاغ')).catch(fail);r.dataset.s=''}else{r.dataset.s=1;r.textContent='تأكيد الإبلاغ؟';setTimeout(()=>{r.dataset.s='';r.textContent='⚑ إبلاغ'},2500)}};tools.appendChild(r)}
+  if(mine||isOwner){const d=document.createElement('button');d.textContent=T('🗑 حذف');d.onclick=()=>{if(d.dataset.s){be.delMsg(st.id,m.id).catch(fail)}else{d.dataset.s=1;d.textContent=T('تأكيد؟');setTimeout(()=>{d.dataset.s='';d.textContent=T('🗑 حذف')},2500)}};tools.appendChild(d)}
+  if(!mine){const r=document.createElement('button');r.textContent=T('⚑ إبلاغ');r.onclick=()=>{if(r.dataset.s){be.report(st.id,m.id,'abuse').then(()=>toast(T('تم الإبلاغ'))).catch(fail);r.dataset.s=''}else{r.dataset.s=1;r.textContent=T('تأكيد الإبلاغ؟');setTimeout(()=>{r.dataset.s='';r.textContent=T('⚑ إبلاغ')},2500)}};tools.appendChild(r)}
   if(mine||openedSet().has(m.id))showContent(el,body,m);else showSealed(el,body,m);
-  el.appendChild(tools);return el;
+  paintPin(el);el.appendChild(tools);return el;
 }
-function showContent(el,body,m){el.classList.remove('sealed');body.innerHTML='';body.className='txt';renderRuns(body,m.b)}
+function paintPin(el){el._who.textContent=el._base+(el._pin?' 📌':'');if(el._pinBtn)el._pinBtn.textContent=el._pin?T('📍 إزالة الوعد'):T('📌 وعد')}
+function applyFilter(){
+  st.shown.forEach(el=>{const f=st.filter;let ok=true;
+    if(f==='sealed')ok=el.dataset.sealed==='1';else if(f==='read')ok=el.dataset.sealed!=='1';else if(f==='pin')ok=el.dataset.pin==='1';
+    el.classList.toggle('hide',!ok)});
+}
+document.querySelectorAll('#filterBar .nav-btn').forEach(b=>b.onclick=()=>{st.filter=b.dataset.f;document.querySelectorAll('#filterBar .nav-btn').forEach(x=>x.classList.toggle('active',x===b));applyFilter()});
+function showContent(el,body,m){el.dataset.sealed='0';el.classList.remove('sealed');body.innerHTML='';body.className='txt';renderRuns(body,m.b);applyFilter()}
 function showSealed(el,body,m){
-  el.classList.add('sealed');body.className='';body.innerHTML='';
-  const t=document.createElement('div');t.textContent='🔏 رسالة مختومة';
+  el.dataset.sealed='1';el.classList.add('sealed');body.className='';body.innerHTML='';
+  const t=document.createElement('div');t.textContent=T('🔏 رسالة مختومة');
   const seal=document.createElement('div');seal.className='wax-seal-btn';seal.style.cssText='width:64px;height:64px;font-size:26px;margin:8px auto';seal.textContent='👑';
   const bar=document.createElement('div');bar.className='progress-track';const fill=document.createElement('div');fill.className='progress-fill';bar.appendChild(fill);
-  const hint=document.createElement('div');hint.style.cssText='font-size:12px;opacity:.8';hint.textContent='اضغط على الختم '+Math.round(HOLD_MS/1000)+' ثوانٍ، أو استخدم المقص';
-  const sc=document.createElement('button');sc.className='chip';sc.style.marginTop='6px';sc.textContent='✂️ مقص';
+  const hint=document.createElement('div');hint.style.cssText='font-size:12px;opacity:.8';hint.textContent=T('اضغط على الختم ')+Math.round(HOLD_MS/1000)+T(' ثوانٍ، أو استخدم المقص');
+  const sc=document.createElement('button');sc.className='chip';sc.style.marginTop='6px';sc.textContent=T('✂️ مقص');
   body.append(t,seal,bar,hint,sc);
   let timer=null,t0=0;
   const open=()=>{markOpened(m.id);seal.classList.add('cut');setTimeout(()=>showContent(el,body,m),450)};
@@ -375,34 +1366,34 @@ function showSealed(el,body,m){
 }
 
 $('sendBtn').onclick=()=>{
-  const b=serializeEditor();if(!b.length){toast('اكتب رسالتك أولاً');return}
-  if(b.map(x=>x[1]).join('').length>2000){toast('الرسالة طويلة جداً');return}
-  if(Date.now()-st.lastSend<2000){toast('انتظر لحظة بين الرسائل');return}
+  const b=serializeEditor();if(!b.length){toast(T('اكتب رسالتك أولاً'));return}
+  if(b.map(x=>x[1]).join('').length>2000){toast(T('الرسالة طويلة جداً'));return}
+  if(Date.now()-st.lastSend<2000){toast(T('انتظر لحظة بين الرسائل'));return}
   st.lastSend=Date.now();
-  be.send(st.id,myName()||'شخص مجهول',b).catch(fail);
+  be.send(st.id,myName()||T('شخص مجهول'),b).catch(fail);
   ed.innerHTML='';updatePh();
 };
 $('backBtn').onclick=()=>{history.replaceState(null,'',location.pathname);goHome()};
 function inviteLink(){return location.origin+location.pathname+'#r='+st.id}
-$('inviteBtn').onclick=()=>{const l=inviteLink();if(navigator.share)navigator.share({title:'دعوة إلى محادثة مختومة',text:'انضم إلى محادثتي',url:l}).catch(()=>copy(l,'تم نسخ رابط الدعوة'));else copy(l,'تم نسخ رابط الدعوة')};
+$('inviteBtn').onclick=()=>{const l=inviteLink();if(navigator.share)navigator.share({title:T('دعوة إلى محادثة مختومة'),text:T('انضم إلى محادثتي'),url:l}).catch(()=>copy(l,T('تم نسخ رابط الدعوة')));else copy(l,T('تم نسخ رابط الدعوة'))};
 $('membersBtn').onclick=()=>{
   const r=st.room,box=$('memberList');box.innerHTML='';
   r.members.forEach(u=>{
     const row=document.createElement('div');row.className='room-item';row.style.marginBottom='6px';
-    const nm=document.createElement('div');nm.className='t';nm.textContent=(r.names&&r.names[u])||'شخص مجهول';if(u===be.uid)nm.textContent+=' (أنت)';if(u===r.createdBy)nm.textContent+=' 👑';
+    const nm=document.createElement('div');nm.className='t';nm.textContent=(r.names&&r.names[u])||T('شخص مجهول');if(u===be.uid)nm.textContent+=T(' (أنت)');if(u===r.createdBy)nm.textContent+=' 👑';
     row.appendChild(nm);
-    if(r.createdBy===be.uid&&u!==be.uid){const k=document.createElement('button');k.className='btn-secondary sm';k.textContent='إخراج وحظر';k.onclick=()=>{if(k.dataset.s){be.kick(st.id,u).then(()=>toast('تم الإخراج')).catch(fail)}else{k.dataset.s=1;k.textContent='تأكيد؟'}};row.appendChild(k)}
+    if(r.createdBy===be.uid&&u!==be.uid){const k=document.createElement('button');k.className='btn-secondary sm';k.textContent=T('إخراج وحظر');k.onclick=()=>{if(k.dataset.s){be.kick(st.id,u).then(()=>toast(T('تم الإخراج'))).catch(fail)}else{k.dataset.s=1;k.textContent=T('تأكيد؟')}};row.appendChild(k)}
     box.appendChild(row);
   });
   $('sheet').classList.add('on');
 };
 $('sheetClose').onclick=()=>$('sheet').classList.remove('on');
-$('leaveBtn').onclick=()=>{const b=$('leaveBtn');if(!b.dataset.s){b.dataset.s=1;b.textContent='تأكيد المغادرة؟';return}
-  b.dataset.s='';b.textContent='🚪 مغادرة الغرفة';$('sheet').classList.remove('on');
+$('leaveBtn').onclick=()=>{const b=$('leaveBtn');if(!b.dataset.s){b.dataset.s=1;b.textContent=T('تأكيد المغادرة؟');return}
+  b.dataset.s='';b.textContent=T('🚪 مغادرة الغرفة');$('sheet').classList.remove('on');
   be.leaveRoom(st.id).then(goHomeSoon).catch(fail)};
 $('myName').addEventListener('change',()=>setMyName($('myName').value));
 $('createBtn').onclick=async()=>{
-  const n=$('myName').value.trim()||'شخص مجهول';setMyName($('myName').value);
+  const n=$('myName').value.trim()||T('شخص مجهول');setMyName($('myName').value);
   try{const id=await be.createRoom($('newTitle').value.trim(),parseInt($('maxSel').value,10),n);$('newTitle').value='';location.hash='r='+id}catch(e){fail(e)}
 };
 function route(){
@@ -413,7 +1404,7 @@ function route(){
 window.addEventListener('hashchange',route);
 (async()=>{
   try{be=window.__MOCK__||await realBackend()}
-  catch(e){console.error(e);$('loadMsg').textContent='تعذر الاتصال: '+String((e&&e.code)||'')+' '+String((e&&e.message)||e).slice(0,120);return}
+  catch(e){console.error(e);$('loadMsg').textContent=T('تعذر الاتصال: ')+String((e&&e.code)||'')+' '+String((e&&e.message)||e).slice(0,120);return}
   route();
 })();
 </script>
