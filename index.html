@@ -1178,6 +1178,18 @@ var TABLE={
 "Si la page ne fonctionne pas, ouvre-la dans le navigateur de ton téléphone (⋮ puis Ouvrir dans le navigateur).",
 "Si la página no funciona, ábrela en el navegador del teléfono (⋮ y Abrir en el navegador).",
 "Sayfa çalışmazsa telefonunun tarayıcısında aç (⋮ sonra Tarayıcıda aç)."
+],
+"إعادة المحاولة": [
+"Retry",
+"Réessayer",
+"Reintentar",
+"Yeniden dene"
+],
+"الاتصال بطيء... انتظر قليلاً": [
+"Slow connection... please wait",
+"Connexion lente... patiente un peu",
+"Conexión lenta... espera un poco",
+"Bağlantı yavaş... biraz bekle"
 ]
 };
 function norm(s){return String(s).replace(/\u200d/g,'')}
@@ -1210,7 +1222,7 @@ window.T=T;window.LANG=L;window.applyI18n=applyI18n;window.fillLangSelect=fillLa
 /* shared.js — الإعدادات، الصفحات القانونية، نموذج الخلل، التذييل، الخلفية الغيمية */
 (function(){
 /* ===== أعدّ هنا: بريد التواصل ورقم الإصدار واسم الموقع ===== */
-var SITE=window.SITE={email:'',version:'v1.0 · 2026-12-14',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
+var SITE=window.SITE={email:'',version:'v1.1 · 2026-12-15',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
 /* ============================================================== */
 var BGKEY='royal_scroll_site_theme',lastErr='';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
@@ -1409,7 +1421,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg-dark:#140d08;--bg-warm:#24160e;--pl:#f4e4c1;--pm:#e6cfa1;--pd:#c9a870;--ink:#2b180a;--wax:#9b111e;--waxd:#630811;--gold:#d4af37;--gs:rgba(212,175,55,.25);--love:#ff6b8b;--tl:#f7ebd2;--muted:#bfa882}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1770,7 +1782,7 @@ function openFromHash(){
   let bl=Array.isArray(p.b)?p.b.filter(x=>Array.isArray(x)&&typeof x[1]==='string').map(x=>[normFont(x[0]),x[1]]):[];
   if(!bl.length)bl=[[normFont(p.f),p.m]];
   current={id:hashId(m[1]),code:m[1],to:p.to||'',fr:p.fr||'',m:p.m,b:bl,v:p.v===2?2:1,th:normTheme(p.th),f:normFont(p.f),d:p.d};
-  {const a=load();if(!a.some(x=>x.id===current.id)){a.unshift({id:current.id,kind:'received',st:'sealed',to:current.to,fr:current.fr,m:current.m,th:current.th,f:current.f,d:current.d,code:current.code});save(a);updateCount()}}
+  {const a=load(),ex=a.find(x=>x.id===current.id);if(ex&&(ex.kind==='sent'||ex.st!=='sealed'))current.done=true;if(!ex){a.unshift({id:current.id,kind:'received',st:'sealed',to:current.to,fr:current.fr,m:current.m,th:current.th,f:current.f,d:current.d,code:current.code});save(a);updateCount()}}
   paintPinBtn();
   $('rTo').textContent=current.to?T('إلى: ')+current.to:T('رسالة إليك');
   $('sealedStage').style.display='';$('openStage').style.display='none';if(scrollAnims){scrollAnims.dead=true;scrollAnims.ph1.forEach(a=>a.cancel());if(scrollAnims.ph2)scrollAnims.ph2.forEach(a=>a.cancel());scrollAnims=null}
@@ -1781,9 +1793,10 @@ function openFromHash(){
   $('v-read').classList.add('on');
   document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.remove('active'));
   setTheme(current.th,true);setFont(current.f);
+  if(current.done)reveal(true);
   return true;
 }
-function reveal(){
+function reveal(quiet){
   if(!current)return;
   $('sealedStage').style.display='none';$('openStage').style.display='';
   $('rMeta').textContent=T('من: ')+(current.fr||T('شخص مجهول'))+(current.to?T(' — إلى: ')+current.to:'')+' — '+fmt(current.d);
@@ -1799,7 +1812,7 @@ function reveal(){
   if(it){if(it.kind!=='sent')it.st='read';save(a)}
   else{a.unshift({id:current.id,kind:'received',st:'read',to:current.to,fr:current.fr,m:current.m,th:current.th,f:current.f,d:current.d,code:current.code});save(a)}
   updateCount();paintPinBtn();
-  toast(T('انكسر الختم، وانتقلت الرسالة إلى «قرأت» 📖'));
+  if(!quiet)toast(T('انكسر الختم، وانتقلت الرسالة إلى «قرأت» 📖'));
 }
 let timer=null,t0=0;const seal=$('waxSeal');
 function holdStart(e){e.preventDefault();if(timer)return;t0=Date.now();seal.classList.add('breaking');

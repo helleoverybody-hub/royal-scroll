@@ -1173,6 +1173,18 @@ var TABLE={
 "Si la page ne fonctionne pas, ouvre-la dans le navigateur de ton téléphone (⋮ puis Ouvrir dans le navigateur).",
 "Si la página no funciona, ábrela en el navegador del teléfono (⋮ y Abrir en el navegador).",
 "Sayfa çalışmazsa telefonunun tarayıcısında aç (⋮ sonra Tarayıcıda aç)."
+],
+"إعادة المحاولة": [
+"Retry",
+"Réessayer",
+"Reintentar",
+"Yeniden dene"
+],
+"الاتصال بطيء... انتظر قليلاً": [
+"Slow connection... please wait",
+"Connexion lente... patiente un peu",
+"Conexión lenta... espera un poco",
+"Bağlantı yavaş... biraz bekle"
 ]
 };
 function norm(s){return String(s).replace(/\u200d/g,'')}
@@ -1205,7 +1217,7 @@ window.T=T;window.LANG=L;window.applyI18n=applyI18n;window.fillLangSelect=fillLa
 /* shared.js — الإعدادات، الصفحات القانونية، نموذج الخلل، التذييل، الخلفية الغيمية */
 (function(){
 /* ===== أعدّ هنا: بريد التواصل ورقم الإصدار واسم الموقع ===== */
-var SITE=window.SITE={email:'',version:'v1.0 · 2026-12-14',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
+var SITE=window.SITE={email:'',version:'v1.1 · 2026-12-15',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
 /* ============================================================== */
 var BGKEY='royal_scroll_site_theme',lastErr='';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
@@ -1403,8 +1415,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600&family=Dancing+Script:wght@500;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg-dark:#140d08;--bg-warm:#24160e;--pl:#f4e4c1;--pm:#e6cfa1;--pd:#c9a870;--ink:#2b180a;--wax:#9b111e;--waxd:#630811;--gold:#d4af37;--gs:rgba(212,175,55,.25);--love:#ff6b8b;--tl:#f7ebd2;--muted:#bfa882}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1555,6 +1571,7 @@ html[dir=ltr] .bub.theirs{align-self:flex-start}
   <section class="view on" id="v-load"><div class="panel-card"><p id="loadMsg">جارٍ الاتصال...</p></div></section>
 
   <section class="view" id="v-home">
+    <div class="empty" id="connBar" style="display:none;padding:4px 0">جارٍ الاتصال...</div>
     <div class="panel-card">
       <h3 class="panel-title">👤 اسمك</h3>
       <input class="royal-input" id="myName" maxlength="40" placeholder="اسمك الذي يراه الآخرون (أو يبقى: شخص مجهول)" style="margin:0">
@@ -1672,12 +1689,17 @@ updatePh();syncChips();
 function renderRuns(el,b){b.forEach(r=>{const sp=document.createElement('span'),F=FONTS[normFont(r[0])];sp.style.fontFamily=F.css;sp.style.fontSize=F.sz;sp.textContent=r[1];el.appendChild(sp)})}
 
 /* ---------- الاتصال بـ Firebase ---------- */
+function withTimeout(p,ms,label){return new Promise((res,rej)=>{const t=setTimeout(()=>rej(Object.assign(new Error(label+' timeout'),{code:'timeout/'+label})),ms);p.then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})})}
 async function realBackend(){
   const base='https://www.gstatic.com/firebasejs/'+FBV+'/';
-  const [A,Au,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-  const app=A.initializeApp(firebaseConfig),auth=Au.getAuth(app),db=F.getFirestore(app);
-  await auth.authStateReady();
-  if(!auth.currentUser)await Au.signInAnonymously(auth);
+  const FRESH=/[?&]fresh(=|&|$)/.test(location.search);
+  const [A,Au,F]=await withTimeout(Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]),15000,'load');
+  const app=A.initializeApp(firebaseConfig);
+  let auth;try{auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence,Au.browserSessionPersistence,Au.inMemoryPersistence]})}catch(e){auth=Au.getAuth(app)}
+  let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
+  await withTimeout(auth.authStateReady(),10000,'auth-ready');
+  if(FRESH){try{await Au.signOut(auth)}catch(e){}try{localStorage.removeItem('rs_rooms_cache')}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
+  if(!auth.currentUser)await withTimeout(Au.signInAnonymously(auth),12000,'sign-in');
   const uid=auth.currentUser.uid,rref=id=>F.doc(db,'rooms',id),pack=d=>d.exists()?{id:d.id,...d.data()}:null;
   return{uid,
     async createRoom(title,max,name){const r=F.doc(F.collection(db,'rooms'));await F.setDoc(r,{createdBy:uid,members:[uid],blocked:[],names:{[uid]:name},maxMembers:max,title,createdAt:F.serverTimestamp()});return r.id},
@@ -1698,7 +1720,7 @@ async function realBackend(){
 /* ---------- الواجهة ---------- */
 let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null,filter:'all'};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
-function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==be.uid).map(x=>x[1]).join(T('، '));return o||T('غرفة')}
+function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==(be&&be.uid)).map(x=>x[1]).join(T('، '));return o||T('غرفة')}
 function fmtTime(ts){try{return new Date(ts).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
 function openedSet(){try{return new Set(JSON.parse(localStorage.getItem('rs_open_'+st.id))||[])}catch(e){return new Set()}}
 function markOpened(mid){const s=openedSet();s.add(mid);try{localStorage.setItem('rs_open_'+st.id,JSON.stringify([...s].slice(-300)))}catch(e){}}
@@ -1717,10 +1739,12 @@ function renderHome(rooms){
   });
   box.appendChild(w);
 }
+function cacheRooms(rs){try{localStorage.setItem('rs_rooms_cache',JSON.stringify(rs.map(r=>({id:r.id,title:r.title||'',names:r.names||{},members:r.members||[],maxMembers:r.maxMembers||2}))))}catch(e){}}
+function readCache(){try{return JSON.parse(localStorage.getItem('rs_rooms_cache'))||[]}catch(e){return[]}}
 function goHome(){
   cleanupRoom();show('v-home');$('myName').value=myName();
   if(st.homeUnsub)st.homeUnsub();
-  st.homeUnsub=be.watchRooms(renderHome,fail);
+  st.homeUnsub=be.watchRooms(rs=>{cacheRooms(rs);renderHome(rs)},fail);
 }
 async function enterRoom(id){
   cleanupRoom();
@@ -1823,6 +1847,7 @@ $('leaveBtn').onclick=()=>{const b=$('leaveBtn');if(!b.dataset.s){b.dataset.s=1;
   be.leaveRoom(st.id).then(goHomeSoon).catch(fail)};
 $('myName').addEventListener('change',()=>setMyName($('myName').value));
 $('createBtn').onclick=async()=>{
+  if(!be){toast(T('جارٍ الاتصال...'));return}
   const n=$('myName').value.trim()||T('شخص مجهول');setMyName($('myName').value);
   try{const id=await be.createRoom($('newTitle').value.trim(),parseInt($('maxSel').value,10),n);$('newTitle').value='';location.hash='r='+id}catch(e){fail(e)}
 };
@@ -1839,9 +1864,20 @@ function route(){
   if(m)enterRoom(m[1]);else goHome();
 }
 window.addEventListener('hashchange',route);
+(function showCachedHome(){
+  const cc=readCache();
+  if(!cc.length||location.hash||/[?&]fresh/.test(location.search)||window.__MOCK__)return;
+  show('v-home');$('connBar').style.display='';$('myName').value=myName();renderHome(cc);
+})();
 (async()=>{
+  const slow=setTimeout(()=>{const m=$('loadMsg');if(m)m.textContent=T('الاتصال بطيء... انتظر قليلاً')},6000);
   try{be=window.__MOCK__||await realBackend();window.__UID=be.uid||''}
-  catch(e){console.error(e);$('loadMsg').textContent=T('تعذر الاتصال: ')+String((e&&e.code)||'')+' '+String((e&&e.message)||e).slice(0,120)+(window.RS_INAPP?' — '+T('إن لم تعمل الصفحة فافتحها في متصفح الهاتف (⋮ ثم فتح في المتصفح).'):'');return}
+  catch(e){
+    clearTimeout(slow);console.error(e);$('connBar').style.display='none';show('v-load');
+    $('loadMsg').textContent=T('تعذر الاتصال: ')+String((e&&e.code)||'')+' '+String((e&&e.message)||e).slice(0,120)+(window.RS_INAPP?' — '+T('إن لم تعمل الصفحة فافتحها في متصفح الهاتف (⋮ ثم فتح في المتصفح).'):'');
+    const rb=document.createElement('button');rb.className='btn-secondary';rb.textContent=T('إعادة المحاولة');rb.onclick=()=>location.reload();$('loadMsg').parentNode.appendChild(rb);
+    return}
+  clearTimeout(slow);$('connBar').style.display='none';
   route();
 })();
 </script>
