@@ -1556,6 +1556,25 @@ function openReport(){
 }
 
 /* ===== الإعدادات ===== */
+function openBackup(){
+  var K='royal_scroll_archive_v1';
+  function ld(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}}
+  function en(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function de(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return JSON.parse(decodeURIComponent(escape(atob(x))))}
+  var b=el('div',{'class':'rs-col'});
+  b.appendChild(el('div',{'class':'rs-l',text:T('انسخ الكود واحتفظ به في ملاحظاتك، ثم الصقه أدناه في أي جهاز لاسترجاع رسائلك.')}));
+  var ex=el('textarea',{'class':'rs-in'});ex.readOnly=true;ex.rows=4;ex.value=en(ld());b.appendChild(ex);
+  b.appendChild(el('button',{'class':'rs-btn',type:'button',text:T('📋 نسخ الكود'),onclick:function(){copyText(ex.value,function(){note(T('تم نسخ كود الحفظ'))})}}));
+  var im=el('textarea',{'class':'rs-in'});im.rows=4;im.placeholder=T('الصق الكود هنا للاسترجاع');b.appendChild(im);
+  b.appendChild(el('button',{'class':'rs-btn',type:'button',text:T('📥 استرجع الرسائل'),onclick:function(){
+    var v=im.value.trim();if(!v){note(T('الصق الكود أولاً'));return}
+    try{var inc=de(v);if(!Array.isArray(inc))throw 0;var a=ld(),n=0;
+      inc.forEach(function(x){if(x&&x.id&&typeof x.m==='string'&&!a.some(function(y){return y.id===x.id})){a.push({id:String(x.id),kind:x.kind==='sent'?'sent':'received',to:String(x.to||''),fr:String(x.fr||''),m:x.m,th:['love','dark','cloud'].indexOf(x.th)>=0?x.th:'royal',f:['poetic','formal','romance'].indexOf(x.f)>=0?x.f:'royal',st:x.st==='sealed'?'sealed':'read',pin:!!x.pin,d:Number(x.d)||Date.now(),code:String(x.code||'')});n++}});
+      a.sort(function(p,q){return q.d-p.d});localStorage.setItem(K,JSON.stringify(a));ex.value=en(a);im.value='';
+      if(typeof updateCount==='function')updateCount();note(T('تم استرجاع ')+n+T(' رسالة'))
+    }catch(e){note(T('الكود غير صالح'))}}}));
+  openSheet(T('💾 كود الحفظ'),b);
+}
 function openSettings(){
   var b=el('div',{'class':'rs-col'});
   var sel=el('select',{'class':'rs-in'});
@@ -1574,7 +1593,7 @@ function openSettings(){
     ib.onclick=function(){ink=!ink;ls('royal_scroll_ink',ink?'1':'0');paintInk();window.dispatchEvent(new CustomEvent('rs-ink'))};
     b.appendChild(ib);
   }
-  [['🐞 الإبلاغ عن خلل',openReport],['ℹ️ من نحن',function(){openLegal('about')}],['🔒 الخصوصية',function(){openLegal('privacy')}],['📄 الشروط',function(){openLegal('terms')}],['✉️ تواصل',function(){openLegal('contact')}]].forEach(function(p){
+  [['💾 كود الحفظ',openBackup],['🐞 الإبلاغ عن خلل',openReport],['ℹ️ من نحن',function(){openLegal('about')}],['🔒 الخصوصية',function(){openLegal('privacy')}],['📄 الشروط',function(){openLegal('terms')}],['✉️ تواصل',function(){openLegal('contact')}]].forEach(function(p){
     b.appendChild(el('button',{'class':'rs-btn',type:'button',text:T(p[0]),onclick:p[1]}))});
   b.appendChild(el('div',{'class':'rs-ver',text:T('الإصدار')+': '+SITE.version}));
   openSheet(T('⚙️ الإعدادات'),b);
@@ -1733,7 +1752,6 @@ body.dark-theme #editor.empty:before{color:#a79a78}
 
 <nav class="nav-strip">
   <button class="nav-btn active" data-tab="write">✒️ كتابة رسالة</button>
-  <button class="nav-btn" data-tab="sealedbox">📜 بلا غرفة <span id="cntS"></span></button><span id="cntR" style="display:none"></span>
   <button class="nav-btn" data-tab="pinbox">📌 وعود <span id="cntP"></span></button>
   <a class="nav-btn" href="chat.html#chats" style="text-decoration:none">💬 محادثاتي</a>
   <a class="nav-btn" href="chat.html#rooms" style="text-decoration:none">⚡ غرفي</a>
@@ -1816,28 +1834,6 @@ body.dark-theme #editor.empty:before{color:#a79a78}
 </section>
 
 <!-- مختومة -->
-<section class="view" id="v-sealedbox">
-  <div class="panel-card">
-    <h3 class="panel-title">📜 بلا غرفة</h3>
-    <p>رسائل فردية قديمة بلا غرفة. للمراسلة الدائمة استخدم «غرفي».</p>
-    <h4 style="margin:6px 0">🔏 مختومة</h4>
-    <div id="list-sealed"></div>
-  </div>
-  <div class="panel-card">
-    <h3 class="panel-title">📖 قرأت</h3>
-    <p>الرسائل التي كسرت ختمها، ورسائلك المُرسلة. محفوظة في متصفحك ولا تختفي عند إغلاقه.</p>
-    <div id="list-read"></div>
-  </div>
-  <div class="panel-card">
-    <h3 class="panel-title">💾 كود الحفظ</h3>
-    <p>انسخ الكود واحتفظ به في ملاحظاتك، ثم الصقه أدناه في أي جهاز لاسترجاع رسائلك.</p>
-    <textarea class="code" id="exportCode" readonly></textarea>
-    <button class="btn-secondary" id="copyCode">📋 نسخ الكود</button>
-    <textarea class="code" id="importCode" placeholder="الصق الكود هنا للاسترجاع"></textarea>
-    <button class="btn-secondary" id="doImport">📥 استرجع الرسائل</button>
-  </div>
-</section>
-
 <!-- قرأت -->
 <!-- دليل الوعود -->
 <section class="view" id="v-pinbox">
@@ -1906,7 +1902,7 @@ function switchTab(name){
   $('v-'+name).classList.add('on');
   document.querySelectorAll('.nav-btn[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   setTheme(theme);setFont(font);
-  if(name==='sealedbox'||name==='pinbox'){renderArchive();$('exportCode').value=enc(load())}
+  if(name==='pinbox')renderArchive();
   window.scrollTo(0,0);
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(location.hash)history.replaceState(null,'',baseUrl());switchTab(b.dataset.tab)});
@@ -2091,7 +2087,7 @@ window.addEventListener('hashchange',()=>{if(!openFromHash())switchTab('write')}
 function boxOf(x){return x.kind==='sent'?'read':(x.st==='sealed'?'sealed':'read')}
 function updateCount(){
   const c={sealed:0,read:0,pin:0};load().forEach(x=>{c[boxOf(x)]++;if(x.pin)c.pin++});c.sealed+=c.read;
-  [['cntS','sealed'],['cntP','pin']].forEach(p=>{$(p[0]).textContent=c[p[1]]?'('+c[p[1]]+')':''});
+  $('cntP').textContent=c.pin?'('+c.pin+')':'';
 }
 function mk(label,fn){const b=document.createElement('button');b.className='btn-secondary sm';b.textContent=label;b.onclick=fn;return b}
 function setPin(id,val){const a=load(),x=a.find(y=>y.id===id);if(x){x.pin=!!val;save(a)}}
@@ -2113,7 +2109,7 @@ function renderBox(kind){
     const p=document.createElement('div');p.className='p';p.textContent=sealed?T('رسالة مختومة. اضغط «كسر الختم» لقراءتها.'):x.m;
     const acts=document.createElement('div');acts.className='acts';
     const del=mk(T('🗑️ حذف'),()=>{
-      if(del.dataset.s){save(load().filter(y=>y.id!==x.id));renderArchive();updateCount();$('exportCode').value=enc(load())}
+      if(del.dataset.s){save(load().filter(y=>y.id!==x.id));renderArchive();updateCount()}
       else{del.dataset.s=1;del.textContent=T('تأكيد الحذف؟');setTimeout(()=>{del.dataset.s='';del.textContent=T('🗑️ حذف')},2500)}
     });
     acts.append(mk(sealed?T('🔏 كسر الختم'):T('👁️ فتح'),()=>{location.hash='m='+x.code}),mk(T('📋 نسخ الرابط'),()=>copy(baseUrl()+'#m='+x.code,T('تم نسخ الرابط'))),mk(x.pin?T('📍 إزالة'):T('📌 وعد'),()=>{setPin(x.id,!x.pin);renderArchive();updateCount()}),del);
@@ -2121,7 +2117,7 @@ function renderBox(kind){
   });
   box.appendChild(w);
 }
-function renderArchive(){['sealed','read','pin'].forEach(renderBox)}
+function renderArchive(){renderBox('pin')}
 $('pinBtn').onclick=()=>{
   if(!current)return;
   const a=load(),x=a.find(y=>y.id===current.id);
@@ -2129,19 +2125,6 @@ $('pinBtn').onclick=()=>{
   x.pin=!x.pin;save(a);paintPinBtn();updateCount();
   toast(x.pin?T('حُفظت في دليل الوعود 📌'):T('أُزيلت من دليل الوعود'));
 };
-$('copyCode').onclick=()=>copy($('exportCode').value,T('تم نسخ كود الحفظ'));
-$('doImport').onclick=()=>{
-  const s=$('importCode').value.trim();
-  if(!s){toast(T('الصق الكود أولاً'));return}
-  try{
-    const inc=dec(s);if(!Array.isArray(inc))throw 0;
-    const a=load();let n=0;
-    inc.forEach(x=>{if(x&&x.id&&typeof x.m==='string'&&!a.some(y=>y.id===x.id)){a.push({id:String(x.id),kind:x.kind==='sent'?'sent':'received',to:String(x.to||''),fr:String(x.fr||''),m:x.m,th:normTheme(x.th),f:normFont(x.f),st:x.st==='sealed'?'sealed':'read',pin:!!x.pin,d:Number(x.d)||Date.now(),code:String(x.code||'')});n++}});
-    a.sort((p,q)=>q.d-p.d);save(a);updateCount();renderArchive();$('exportCode').value=enc(a);$('importCode').value='';
-    toast(T('تم استرجاع ')+n+T(' رسالة'));
-  }catch(e){toast(T('الكود غير صالح'))}
-};
-
 theme=siteDefault();
 window.addEventListener('rs-bg',e=>{theme=e.detail;if(!$('v-read').classList.contains('on'))setTheme(theme)});
 const ed=$('editor');let savedRange=null;
