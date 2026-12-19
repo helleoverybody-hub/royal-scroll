@@ -1185,6 +1185,114 @@ var TABLE={
 "Connexion lente... patiente un peu",
 "Conexión lenta... espera un poco",
 "Bağlantı yavaş... biraz bekle"
+],
+"💬 دردشات": [
+"💬 Chats",
+"💬 Discussions",
+"💬 Chats",
+"💬 Sohbetler"
+],
+"⏳ بانتظار الرد": [
+"⏳ Awaiting reply",
+"⏳ En attente de réponse",
+"⏳ Esperando respuesta",
+"⏳ Yanıt bekleniyor"
+],
+"📖 مقروءة": [
+"📖 Read",
+"📖 Lues",
+"📖 Leídas",
+"📖 Okunmuş"
+],
+"لا غرف هنا.": [
+"No rooms here.",
+"Aucun salon ici.",
+"No hay salas aquí.",
+"Burada oda yok."
+],
+"انتظر ثوانٍ قبل ختم رسالة أخرى": [
+"Wait a few seconds before sealing another letter",
+"Attends quelques secondes avant de sceller une autre lettre",
+"Espera unos segundos antes de sellar otra carta",
+"Başka bir mektubu mühürlemeden önce birkaç saniye bekle"
+],
+"جارٍ الختم...": [
+"Sealing...",
+"Scellage...",
+"Sellando...",
+"Mühürleniyor..."
+],
+"الخدمة مزدحمة اليوم، حاول لاحقاً": [
+"The service is busy today, try again later",
+"Le service est saturé aujourd'hui, réessaie plus tard",
+"El servicio está saturado hoy, inténtalo más tarde",
+"Servis bugün yoğun, daha sonra tekrar dene"
+],
+"انتظر قليلاً قبل إنشاء غرفة أخرى": [
+"Wait a little before creating another room",
+"Attends un peu avant de créer un autre salon",
+"Espera un poco antes de crear otra sala",
+"Başka oda oluşturmadan önce biraz bekle"
+],
+"✏️ كنية": [
+"✏️ Nickname",
+"✏️ Surnom",
+"✏️ Apodo",
+"✏️ Takma ad"
+],
+"حفظ": [
+"Save",
+"Enregistrer",
+"Guardar",
+"Kaydet"
+],
+"تم الحفظ": [
+"Saved",
+"Enregistré",
+"Guardado",
+"Kaydedildi"
+],
+"🧹 مسح كل الكنيات": [
+"🧹 Clear all nicknames",
+"🧹 Effacer tous les surnoms",
+"🧹 Borrar todos los apodos",
+"🧹 Tüm takma adları sil"
+],
+"تأكيد المسح؟": [
+"Confirm clearing?",
+"Confirmer l'effacement ?",
+"¿Confirmar el borrado?",
+"Silmeyi onayla?"
+],
+"تم مسح الكنيات": [
+"Nicknames cleared",
+"Surnoms effacés",
+"Apodos borrados",
+"Takma adlar silindi"
+],
+"آخر رسالة:": [
+"Last message:",
+"Dernier message :",
+"Último mensaje:",
+"Son mesaj:"
+],
+"📜 رسائل فردية بلا غرفة": [
+"📜 Single letters without a room",
+"📜 Lettres seules sans salon",
+"📜 Cartas sueltas sin sala",
+"📜 Odasız tekil mektuplar"
+],
+"📜 بلا غرفة": [
+"📜 No room",
+"📜 Sans salon",
+"📜 Sin sala",
+"📜 Odasız"
+],
+"رسائل فردية قديمة بلا غرفة. للمراسلة الدائمة استخدم «غرفي».": [
+"Older single letters without a room. For ongoing chat use “My rooms”.",
+"Anciennes lettres seules sans salon. Pour discuter durablement, utilise « Mes salons ».",
+"Cartas sueltas antiguas sin sala. Para conversar de forma continua usa «Mis salas».",
+"Odasız eski tekil mektuplar. Sürekli yazışma için «Odalarım»ı kullan."
 ]
 };
 function norm(s){return String(s).replace(/\u200d/g,'')}
@@ -1217,7 +1325,7 @@ window.T=T;window.LANG=L;window.applyI18n=applyI18n;window.fillLangSelect=fillLa
 /* shared.js — الإعدادات، الصفحات القانونية، نموذج الخلل، التذييل، الخلفية الغيمية */
 (function(){
 /* ===== أعدّ هنا: بريد التواصل ورقم الإصدار واسم الموقع ===== */
-var SITE=window.SITE={email:'',version:'v1.1 · 2026-12-15',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
+var SITE=window.SITE={email:'',version:'v1.3 · 2026-12-19',nameAr:'الرسائل الملكية',nameEn:'Royal Letters'};
 /* ============================================================== */
 var BGKEY='royal_scroll_site_theme',lastErr='';
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
@@ -1549,7 +1657,7 @@ body.dark-theme #editor.empty:before{color:#a79a78}
 .sheet .panel-card{width:100%;max-width:440px;max-height:80vh;overflow:auto}
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .room-item{background:rgba(244,228,193,.08);border:1px solid var(--gs);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.room-item .t{font-size:16px;color:var(--tl)}.room-item .s{font-size:12px;color:var(--muted)}
+.ub{background:#c0392b;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-inline-start:6px}.room-item .t{font-size:16px;color:var(--tl)}.room-item .s{font-size:12px;color:var(--muted)}
 #v-room #editor{min-height:80px}
 .bub.hide{display:none}
 html[dir=ltr] .bub.mine{align-self:flex-end}
@@ -1578,7 +1686,9 @@ html[dir=ltr] .bub.theirs{align-self:flex-start}
     </div>
     <div class="panel-card">
       <h3 class="panel-title">🏛️ غرفك</h3>
+      <div class="row2" id="homeTabs" style="gap:6px;flex-wrap:wrap"></div>
       <div id="roomList"></div>
+      <a class="btn-secondary sm" href="index.html" style="text-decoration:none;display:inline-block;margin-top:8px">📜 رسائل فردية بلا غرفة</a>
     </div>
     <div class="panel-card">
       <h3 class="panel-title">➕ غرفة جديدة</h3>
@@ -1625,7 +1735,7 @@ html[dir=ltr] .bub.theirs{align-self:flex-start}
   </section>
 </main>
 
-<div class="sheet" id="sheet"><div class="panel-card"><h3 class="panel-title">👥 الأعضاء</h3><div id="memberList"></div><button class="btn-secondary" id="leaveBtn">🚪 مغادرة الغرفة</button><button class="btn-secondary" id="sheetClose">إغلاق</button></div></div>
+<div class="sheet" id="sheet"><div class="panel-card"><h3 class="panel-title">👥 الأعضاء</h3><div id="memberList"></div><button class="btn-secondary" id="clearNicks" style="display:none">🧹 مسح كل الكنيات</button><button class="btn-secondary" id="leaveBtn">🚪 مغادرة الغرفة</button><button class="btn-secondary" id="sheetClose">إغلاق</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -1638,7 +1748,8 @@ const SITEKEY='royal_scroll_site_theme',NAMEKEY='royal_scroll_my_name';
 let tt;function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2600)}
 function copy(text,ok){const done=()=>toast(ok||T('تم النسخ'));function fb(){const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast(T('انسخ يدوياً'))}t.remove()}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fb);else fb()}
 function fail(e){console.error(e);const c=(e&&e.code)||'';
-  if(c.includes('permission'))toast(T('لا تملك الصلاحية: راجع قواعد الأمان في Firebase'));
+  if(c.includes('resource-exhausted'))toast(T('الخدمة مزدحمة اليوم، حاول لاحقاً'));
+  else if(c.includes('permission'))toast(T('لا تملك الصلاحية: راجع قواعد الأمان في Firebase'));
   else if(c.includes('auth/'))toast(T('تعذر الدخول المجهول: تأكد من تفعيله ومن النطاق المصرّح'));
   else toast(T('خطأ: ')+String((e&&e.message)||e).slice(0,80))}
 
@@ -1700,9 +1811,9 @@ async function realBackend(){
   await withTimeout(auth.authStateReady(),10000,'auth-ready');
   if(FRESH){try{await Au.signOut(auth)}catch(e){}try{localStorage.removeItem('rs_rooms_cache')}catch(e){}history.replaceState(null,'',location.pathname+location.hash)}
   if(!auth.currentUser)await withTimeout(Au.signInAnonymously(auth),12000,'sign-in');
-  const uid=auth.currentUser.uid,rref=id=>F.doc(db,'rooms',id),pack=d=>d.exists()?{id:d.id,...d.data()}:null;
+  const uid=auth.currentUser.uid;try{localStorage.setItem('rs_uid',uid)}catch(e){}const rref=id=>F.doc(db,'rooms',id),pack=d=>d.exists()?{id:d.id,...d.data()}:null;
   return{uid,
-    async createRoom(title,max,name){const r=F.doc(F.collection(db,'rooms'));await F.setDoc(r,{createdBy:uid,members:[uid],blocked:[],names:{[uid]:name},maxMembers:max,title,createdAt:F.serverTimestamp()});return r.id},
+    async createRoom(title,max,name){const r=F.doc(F.collection(db,'rooms'));await F.setDoc(r,{createdBy:uid,members:[uid],blocked:[],names:{[uid]:name},maxMembers:max,title,kind:'group',n:0,spoke:[],nicks:{},createdAt:F.serverTimestamp()});return r.id},
     async getRoom(id){return pack(await F.getDoc(rref(id)))},
     async joinRoom(id,name){await F.updateDoc(rref(id),{members:F.arrayUnion(uid),['names.'+uid]:name})},
     async leaveRoom(id){await F.updateDoc(rref(id),{members:F.arrayRemove(uid)})},
@@ -1710,7 +1821,12 @@ async function realBackend(){
     watchRooms(cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms'),F.where('members','array-contains',uid)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),er)},
     watchRoom(id,cb,er){return F.onSnapshot(rref(id),d=>cb(pack(d)),er)},
     watchMessages(id,cb,er){return F.onSnapshot(F.query(F.collection(db,'rooms',id,'messages'),F.orderBy('ts','desc'),F.limit(50)),s=>cb(s.docs.map(d=>{const x=d.data();return{id:d.id,uid:x.uid,name:x.name,b:(x.b||[]).map(r=>[r.f,r.t]),ts:x.ts?x.ts.toMillis():Date.now(),pin:!!x.pin}}).reverse()),er)},
-    async send(id,name,b){await F.addDoc(F.collection(db,'rooms',id,'messages'),{uid,name,b:b.map(r=>({f:r[0],t:r[1]})),v:2,ts:F.serverTimestamp()})},
+    async send(id,name,b){const bt=F.writeBatch(db),mr=F.doc(F.collection(db,'rooms',id,'messages'));
+      bt.set(mr,{uid,name,b:b.map(r=>({f:r[0],t:r[1]})),v:2,ts:F.serverTimestamp()});
+      bt.update(rref(id),{n:F.increment(1),lastUid:uid,lastName:name,lastTs:F.serverTimestamp(),spoke:F.arrayUnion(uid)});
+      await bt.commit()},
+    async setNick(id,u,nick){await F.updateDoc(rref(id),{['nicks.'+u]:nick})},
+    async clearNicks(id){await F.updateDoc(rref(id),{nicks:{}})},
     async delMsg(id,mid){await F.deleteDoc(F.doc(db,'rooms',id,'messages',mid))},
     async setPin(id,mid,v){await F.updateDoc(F.doc(db,'rooms',id,'messages',mid),{pin:!!v})},
     async report(id,mid,reason){await F.addDoc(F.collection(db,'reports'),{reporter:uid,roomId:id,msgId:mid,reason,ts:F.serverTimestamp()})}
@@ -1718,28 +1834,45 @@ async function realBackend(){
 }
 
 /* ---------- الواجهة ---------- */
-let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null,filter:'all'};
+let be=null;const st={id:null,room:null,unsubs:[],shown:new Map(),lastSend:0,homeUnsub:null,filter:'all',tab:'chats',rooms:[]};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
-function roomTitle(r){if(r.title)return r.title;const o=Object.entries(r.names||{}).filter(x=>x[0]!==(be&&be.uid)).map(x=>x[1]).join(T('، '));return o||T('غرفة')}
+const ms=v=>v&&v.toMillis?v.toMillis():(typeof v==='number'?v:0);
+const myUid=()=>be?be.uid:(function(){try{return localStorage.getItem('rs_uid')||''}catch(e){return''}})();
+function dn(r,u){return(r.nicks&&r.nicks[u])||(r.names&&r.names[u])||T('شخص مجهول')}
+function roomTitle(r){if(r.title)return r.title;const me=myUid(),o=(r.members||[]).filter(u=>u!==me).map(u=>dn(r,u)).join(T('، '));return o||(r.createdBy===me&&r.toName)||T('غرفة')}
+function seenOf(id){try{return parseInt(localStorage.getItem('rs_seen_'+id),10)||0}catch(e){return 0}}
+function setSeen(id,n){try{localStorage.setItem('rs_seen_'+id,String(n))}catch(e){}}
+function unreadOf(r){return Math.max(0,(r.n||0)-seenOf(r.id))}
+function isWaiting(r){const sp=r.spoke||[],me=myUid();return(r.members||[]).length<2||(r.kind==='dm'&&!sp.some(u=>u!==me))}
+function actOf(r){return Math.max(ms(r.lastTs),ms(r.createdAt))}
+function isHidden(r){return isWaiting(r)&&actOf(r)>0&&Date.now()-actOf(r)>30*864e5}
 function fmtTime(ts){try{return new Date(ts).toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
 function openedSet(){try{return new Set(JSON.parse(localStorage.getItem('rs_open_'+st.id))||[])}catch(e){return new Set()}}
 function markOpened(mid){const s=openedSet();s.add(mid);try{localStorage.setItem('rs_open_'+st.id,JSON.stringify([...s].slice(-300)))}catch(e){}}
 function cleanupRoom(){st.unsubs.forEach(u=>{try{u()}catch(e){}});st.unsubs=[];st.shown.clear();st.id=null;st.room=null;st.filter='all';document.querySelectorAll('#filterBar .nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.f==='all'));$('feed').querySelectorAll('.bub').forEach(x=>x.remove())}
 
+const TABS=[['chats','💬 دردشات'],['wait','⏳ بانتظار الرد'],['sealed','🔏 مختومة'],['read','📖 مقروءة']];
+function tabOk(t,r){return t==='chats'?!isWaiting(r):t==='wait'?isWaiting(r):t==='sealed'?unreadOf(r)>0:unreadOf(r)===0}
 function renderHome(rooms){
+  st.rooms=rooms;
+  const vis=rooms.filter(r=>!isHidden(r)).sort((x,y)=>actOf(y)-actOf(x)).slice(0,30);
+  const bar=$('homeTabs');bar.innerHTML='';
+  TABS.forEach(t=>{const c=vis.filter(r=>tabOk(t[0],r)).length,bt=document.createElement('button');bt.className='nav-btn'+(st.tab===t[0]?' active':'');bt.textContent=T(t[1])+(c?' ('+c+')':'');bt.onclick=()=>renderHome(st.rooms,st.tab=t[0]);bar.appendChild(bt)});
   const box=$('roomList');box.innerHTML='';
-  if(!rooms.length){box.innerHTML=T('<div class="empty">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>');return}
-  const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:8px';
-  rooms.forEach(r=>{
+  const list=vis.filter(r=>tabOk(st.tab,r));
+  if(!list.length){box.innerHTML=T('<div class="empty">لا غرف بعد. أنشئ غرفة وأرسل رابطها.</div>');if(vis.length)box.innerHTML='<div class="empty">'+T('لا غرف هنا.')+'</div>';return}
+  const w=document.createElement('div');w.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:8px';
+  list.forEach(r=>{
     const it=document.createElement('div');it.className='room-item';
-    const l=document.createElement('div');const t=document.createElement('div');t.className='t';t.textContent=roomTitle(r);
-    const s=document.createElement('div');s.className='s';s.textContent='👥 '+r.members.length+' / '+r.maxMembers;l.append(t,s);
+    const l=document.createElement('div'),t=document.createElement('div'),u=unreadOf(r);t.className='t';t.textContent=roomTitle(r);
+    if(u){const bd=document.createElement('span');bd.className='ub';bd.textContent=u>99?'99+':u;t.appendChild(bd)}
+    const s2=document.createElement('div');s2.className='s';s2.textContent='👥 '+(r.members||[]).length+' / '+(r.maxMembers||2)+(r.lastTs&&r.lastName?' · '+T('آخر رسالة: ')+r.lastName+' '+fmtTime(ms(r.lastTs)):'');l.append(t,s2);
     const b=document.createElement('button');b.className='btn-secondary sm';b.textContent=T('فتح');b.onclick=()=>{location.hash='r='+r.id};
     it.append(l,b);w.appendChild(it);
   });
   box.appendChild(w);
 }
-function cacheRooms(rs){try{localStorage.setItem('rs_rooms_cache',JSON.stringify(rs.map(r=>({id:r.id,title:r.title||'',names:r.names||{},members:r.members||[],maxMembers:r.maxMembers||2}))))}catch(e){}}
+function cacheRooms(rs){try{localStorage.setItem('rs_rooms_cache',JSON.stringify(rs.map(r=>({id:r.id,title:r.title||'',toName:r.toName||'',kind:r.kind||'',names:r.names||{},nicks:r.nicks||{},members:r.members||[],spoke:r.spoke||[],createdBy:r.createdBy||'',n:r.n||0,lastName:r.lastName||'',lastTs:ms(r.lastTs),createdAt:ms(r.createdAt),maxMembers:r.maxMembers||2}))))}catch(e){}}
 function readCache(){try{return JSON.parse(localStorage.getItem('rs_rooms_cache'))||[]}catch(e){return[]}}
 function goHome(){
   cleanupRoom();show('v-home');$('myName').value=myName();
@@ -1763,10 +1896,12 @@ function openRoom(room){
   st.id=room.id;st.room=room;show('v-room');applyRoom(room);
   st.unsubs.push(be.watchRoom(room.id,r=>{
     if(!r||!r.members.includes(be.uid)){toast(T('لم تعد عضواً في هذه الغرفة'));goHomeSoon();return}
-    st.room=r;applyRoom(r);
+    st.room=r;setSeen(r.id,r.n||0);applyRoom(r);relabel();
   },fail));
   st.unsubs.push(be.watchMessages(room.id,renderMessages,fail));
 }
+function relabel(){st.shown.forEach(el=>{if(!el._mine){el._base=nick(el._uid,el._name)+' • '+el._time;paintPin(el)}})}
+function nick(u,n){const r=st.room;return(r&&r.nicks&&r.nicks[u])||n||T('شخص مجهول')}
 function applyRoom(r){$('roomTitle').textContent=roomTitle(r)+' ';$('roomCount').textContent='('+r.members.length+'/'+r.maxMembers+')';$('inviteBanner').style.display=r.members.length<2?'':'none'}
 
 function renderMessages(list){
@@ -1781,7 +1916,7 @@ function renderMessages(list){
 function buildBubble(m){
   const mine=m.uid===be.uid,el=document.createElement('div'),body=document.createElement('div');
   el.className='bub '+(mine?'mine':'theirs');
-  const who=document.createElement('div');who.className='who';who.textContent=(mine?T('أنت'):m.name||T('شخص مجهول'))+' • '+fmtTime(m.ts);
+  const who=document.createElement('div');who.className='who';who.textContent=(mine?T('أنت'):nick(m.uid,m.name))+' • '+fmtTime(m.ts);el._mine=mine;el._uid=m.uid;el._name=m.name;el._time=fmtTime(m.ts);
   el._who=who;el._base=who.textContent;el._pin=!!m.pin;el.dataset.pin=m.pin?'1':'0';
   el.append(who,body);
   const tools=document.createElement('div');tools.className='tools';
@@ -1820,7 +1955,7 @@ function showSealed(el,body,m){
 
 $('sendBtn').onclick=()=>{
   const b=serializeEditor();if(!b.length){toast(T('اكتب رسالتك أولاً'));return}
-  if(b.map(x=>x[1]).join('').length>2000){toast(T('الرسالة طويلة جداً'));return}
+  if(b.map(x=>x[1]).join('').length>1000){toast(T('الرسالة طويلة جداً'));return}
   if(Date.now()-st.lastSend<2000){toast(T('انتظر لحظة بين الرسائل'));return}
   st.lastSend=Date.now();
   be.send(st.id,myName()||T('شخص مجهول'),b).catch(fail);
@@ -1834,13 +1969,22 @@ $('membersBtn').onclick=()=>{
   const r=st.room,box=$('memberList');box.innerHTML='';
   r.members.forEach(u=>{
     const row=document.createElement('div');row.className='room-item';row.style.marginBottom='6px';
-    const nm=document.createElement('div');nm.className='t';nm.textContent=(r.names&&r.names[u])||T('شخص مجهول');if(u===be.uid)nm.textContent+=T(' (أنت)');if(u===r.createdBy)nm.textContent+=' 👑';
+    const nm=document.createElement('div');nm.className='t';nm.textContent=dn(r,u);if(u===be.uid)nm.textContent+=T(' (أنت)');if(u===r.createdBy)nm.textContent+=' 👑';
     row.appendChild(nm);
+    const eb=document.createElement('button');eb.className='btn-secondary sm';eb.textContent=T('✏️ كنية');
+    eb.onclick=()=>{const inp=document.createElement('input');inp.className='royal-input';inp.maxLength=20;inp.value=(r.nicks&&r.nicks[u])||'';inp.style.cssText='margin:0;flex:1';
+      const ok=document.createElement('button');ok.className='btn-secondary sm';ok.textContent=T('حفظ');
+      ok.onclick=()=>be.setNick(st.id,u,inp.value.trim().slice(0,20)).then(()=>{toast(T('تم الحفظ'));setTimeout(()=>$('membersBtn').click(),500)}).catch(fail);
+      row.innerHTML='';row.append(inp,ok)};
+    row.appendChild(eb);
     if(r.createdBy===be.uid&&u!==be.uid){const k=document.createElement('button');k.className='btn-secondary sm';k.textContent=T('إخراج وحظر');k.onclick=()=>{if(k.dataset.s){be.kick(st.id,u).then(()=>toast(T('تم الإخراج'))).catch(fail)}else{k.dataset.s=1;k.textContent=T('تأكيد؟')}};row.appendChild(k)}
     box.appendChild(row);
   });
+  const cn=$('clearNicks');cn.style.display=r.createdBy===be.uid?'':'none';cn.textContent=T('🧹 مسح كل الكنيات');cn.dataset.s='';
   $('sheet').classList.add('on');
 };
+$('clearNicks').onclick=()=>{const b=$('clearNicks');if(!b.dataset.s){b.dataset.s=1;b.textContent=T('تأكيد المسح؟');return}
+  b.dataset.s='';be.clearNicks(st.id).then(()=>{toast(T('تم مسح الكنيات'));$('sheet').classList.remove('on')}).catch(fail)};
 $('sheetClose').onclick=()=>$('sheet').classList.remove('on');
 $('leaveBtn').onclick=()=>{const b=$('leaveBtn');if(!b.dataset.s){b.dataset.s=1;b.textContent=T('تأكيد المغادرة؟');return}
   b.dataset.s='';b.textContent=T('🚪 مغادرة الغرفة');$('sheet').classList.remove('on');
@@ -1849,7 +1993,9 @@ $('myName').addEventListener('change',()=>setMyName($('myName').value));
 $('createBtn').onclick=async()=>{
   if(!be){toast(T('جارٍ الاتصال...'));return}
   const n=$('myName').value.trim()||T('شخص مجهول');setMyName($('myName').value);
-  try{const id=await be.createRoom($('newTitle').value.trim(),parseInt($('maxSel').value,10),n);$('newTitle').value='';location.hash='r='+id}catch(e){fail(e)}
+  let lc=0;try{lc=+localStorage.getItem('rs_last_create')||0}catch(e){}
+  if(Date.now()-lc<10000){toast(T('انتظر قليلاً قبل إنشاء غرفة أخرى'));return}
+  try{const id=await be.createRoom($('newTitle').value.trim(),parseInt($('maxSel').value,10),n);$('newTitle').value='';try{localStorage.setItem('rs_last_create',String(Date.now()))}catch(e){}location.hash='r='+id}catch(e){fail(e)}
 };
 function route(){
   if(!be)return;
@@ -1860,7 +2006,7 @@ function route(){
     toast(T('اضغط «أنشئ الغرفة» ثم أرسل رابط الدعوة'));
     try{$('createBtn').scrollIntoView({block:'center'})}catch(e){}
     return}
-  const m=location.hash.match(/^#r=([A-Za-z0-9_-]{6,40})$/);
+  const m=location.hash.match(/^#r=([A-Za-z0-9_-]{6,40})(?:&.*)?$/);
   if(m)enterRoom(m[1]);else goHome();
 }
 window.addEventListener('hashchange',route);
