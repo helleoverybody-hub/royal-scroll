@@ -1316,6 +1316,48 @@ var TABLE={
 "Anciennes lettres seules sans salon. Pour discuter durablement, utilise « Mes salons ».",
 "Cartas sueltas antiguas sin sala. Para conversar de forma continua usa «Mis salas».",
 "Odasız eski tekil mektuplar. Sürekli yazışma için «Odalarım»ı kullan."
+],
+"→ المحادثات": [
+"→ Chats",
+"→ Discussions",
+"→ Chats",
+"→ Sohbetler"
+],
+"💬 محادثة معه": [
+"💬 Chat with them",
+"💬 Discuter avec lui",
+"💬 Chatear con él",
+"💬 Onunla sohbet"
+],
+"💬 ابدأ محادثة مع المرسل": [
+"💬 Start a chat with the sender",
+"💬 Démarrer une discussion avec l'expéditeur",
+"💬 Iniciar un chat con el remitente",
+"💬 Gönderenle sohbet başlat"
+],
+"🏛️ محادثاتك وغرفك": [
+"🏛️ Your chats and rooms",
+"🏛️ Tes discussions et salons",
+"🏛️ Tus chats y salas",
+"🏛️ Sohbetlerin ve odaların"
+],
+"💬 محادثاتي": [
+"💬 My chats",
+"💬 Mes discussions",
+"💬 Mis chats",
+"💬 Sohbetlerim"
+],
+"💬 محادثاتك": [
+"💬 Your chats",
+"💬 Tes discussions",
+"💬 Tus chats",
+"💬 Sohbetlerin"
+],
+"لا محادثات بعد. اختم رسالة وأرسلها لتبدأ محادثة.": [
+"No chats yet. Seal a letter and send it to start one.",
+"Aucune discussion. Scelle une lettre et envoie-la pour en démarrer une.",
+"Aún no hay chats. Sella una carta y envíala para empezar uno.",
+"Henüz sohbet yok. Bir mektubu mühürleyip göndererek başlat."
 ]
 };
 function norm(s){return String(s).replace(/\u200d/g,'')}
@@ -1588,8 +1630,8 @@ select.lang-select{background:rgba(25,15,10,.9);color:var(--gold);border:1px sol
 .parchment-body{background:radial-gradient(circle at top left,rgba(255,255,255,.35),transparent 45%),radial-gradient(circle at bottom right,rgba(139,90,43,.25),transparent 50%),linear-gradient(180deg,var(--pl) 0%,var(--pm) 60%,var(--pd) 100%);color:var(--ink);margin:-3px 10px;padding:20px 18px;box-shadow:inset 0 0 28px rgba(101,67,33,.45),0 12px 30px rgba(0,0,0,.55);border-left:2px solid rgba(120,80,35,.35);border-right:2px solid rgba(120,80,35,.35);position:relative;overflow:hidden}
 body.love-theme .parchment-body{background:radial-gradient(circle at top left,rgba(255,255,255,.4),transparent 45%),linear-gradient(180deg,#fbe0e4,#f1c3cd 60%,#d9a0ad)}
 .theme-selector{display:flex;gap:8px;margin-bottom:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.theme-chips{display:flex;gap:6px}
-.chip{border:1px solid rgba(92,58,29,.35);background:rgba(255,255,255,.4);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12px;font-family:inherit;cursor:pointer}
+.theme-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid rgba(92,58,29,.35);background:rgba(255,255,255,.4);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap;line-height:1.5}
 .chip.active{background:#5c3a1d;color:#f7ebd2;font-weight:bold}
 .royal-input{width:100%;background:rgba(255,250,240,.65);border:1px solid rgba(110,70,30,.35);border-radius:8px;padding:8px 10px;color:var(--ink);font-family:inherit;font-size:14px;outline:none;margin-bottom:10px}
 .textarea-wrap{position:relative}
@@ -1693,7 +1735,8 @@ body.dark-theme #editor.empty:before{color:#a79a78}
   <button class="nav-btn active" data-tab="write">✒️ كتابة رسالة</button>
   <button class="nav-btn" data-tab="sealedbox">📜 بلا غرفة <span id="cntS"></span></button><span id="cntR" style="display:none"></span>
   <button class="nav-btn" data-tab="pinbox">📌 وعود <span id="cntP"></span></button>
-  <a class="nav-btn" href="chat.html" style="text-decoration:none">⚡ غرفي</a>
+  <a class="nav-btn" href="chat.html#chats" style="text-decoration:none">💬 محادثاتي</a>
+  <a class="nav-btn" href="chat.html#rooms" style="text-decoration:none">⚡ غرفي</a>
   <button class="nav-btn" data-tab="shop">🎁 الأوراق والمقصات</button>
   <button class="nav-btn support-cta" id="adTop">❤️‍🔥 شاهد إعلان لدعمنا</button>
 </nav>
@@ -1736,7 +1779,7 @@ body.dark-theme #editor.empty:before{color:#a79a78}
       <button class="btn-secondary" id="copyLink">📋 نسخ الرابط</button>
       <button class="btn-secondary" id="nativeShare">📤 مشاركة</button>
       <button class="btn-secondary" id="newMsg">✒️ رسالة جديدة</button>
-      <button class="btn-secondary" id="roomWith">💬 غرفة معه</button>
+      <button class="btn-secondary" id="roomWith">💬 محادثة معه</button>
     </div>
   </div>
 </section>
@@ -1762,7 +1805,7 @@ body.dark-theme #editor.empty:before{color:#a79a78}
         <div class="reader-text" id="rText"></div>
         <div class="unlock-actions" style="margin-top:12px"><button class="unlock-card" id="replyBtn">↩️ رد على الرسالة</button><button class="unlock-card" id="closeScroll">📜 أغلق الرسالة</button></div>
         <button class="unlock-card" id="pinBtn" style="width:100%;margin-top:10px">📌 احفظ في دليل الوعود</button>
-        <button class="unlock-card" id="roomBtn" style="width:100%;margin-top:10px">💬 ابدأ غرفة مع المرسل</button>
+        <button class="unlock-card" id="roomBtn" style="width:100%;margin-top:10px">💬 ابدأ محادثة مع المرسل</button>
       </div>
       <div class="in-scroll-ad"><span class="ad-tag">إعلان</span><br>مساحة إعلانية</div>
     </div>
