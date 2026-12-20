@@ -1756,7 +1756,7 @@ function rsFb(){
   RSFB.p.catch(function(){RSFB.p=null});
   return RSFB.p;
 }
-var AV_E=['🦁','🐯','🦊','🐼','🐨','🦉','🦄','🐬','🌹','⭐','🔥','👑'],AV_C=['#8b4513','#c0392b','#1e8449','#1f618d','#7d3c98','#b9770e'];
+var AV_E=['📜','🕯️','🔏','✒️','🗝️','👑','🌹','⭐','🔥','🌙','☁️','💌'],AV_C=['#8b4513','#c0392b','#1e8449','#1f618d','#7d3c98','#b9770e'];
 function accErr(e){
   var c=(e&&e.code)||'';
   if(c.indexOf('email-already-in-use')>=0||c.indexOf('credential-already-in-use')>=0)return T('هذا البريد مستخدم من قبل');
@@ -1780,7 +1780,7 @@ function openAccount(){
     var u=c.auth.currentUser,Au=c.Au;
     var prof=el('div',{'class':'rs-col'});
     var nm=inp('text',T('اسم العرض'),ls('royal_scroll_my_name')||'');nm.style.direction='';nm.maxLength=40;
-    var cur=(ls('rs_av')||'').split('|'),selE=cur[0]||AV_E[0],selC=cur[1]||AV_C[0];
+    var cur=(ls('rs_av')||'').split('|'),selE=AV_E.indexOf(cur[0])>=0?cur[0]:AV_E[0],selC=cur[1]||AV_C[0];
     var row=el('div',{'class':'rs-row'});row.style.flexWrap='wrap';
     function paint(){[].forEach.call(row.children,function(x){x.style.outline=(x.dataset.e===selE||x.dataset.c===selC)?'2px solid #d4af37':'none'})}
     AV_E.forEach(function(e){var x=el('button',{'class':'rs-chip',type:'button',text:e});x.dataset.e=e;x.onclick=function(){selE=e;paint()};row.appendChild(x)});
